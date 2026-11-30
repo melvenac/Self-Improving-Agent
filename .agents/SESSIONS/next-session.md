@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 658 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 659 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
@@ -113,4 +113,4 @@ _10 older handoff(s), superseded within their seat and checkout, are in state.js
 
 ## Last session
 
-Session 179 — 2026-11-29 — planner [sia-planner] — `050755e2-56ab-432d-833f-f7d56e60aeae` (14 writing session(s) in the record)
+Session 179 — 2026-11-30 — planner [sia-planner] — `050755e2-56ab-432d-833f-f7d56e60aeae` (14 writing session(s) in the record)

@@ -1,10 +1,14 @@
-<!-- generated from .agents/state.json rev 658 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 659 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Inbox
 
 Legend: `[ ]` open · `[~]` in_progress · `[!]` blocked
 
 Titles only. Full rationale for a task is its `note` in `.agents/state.json` under `tasks[]` — read it before you rule on, work or retire a task, not when you merely pick one.
+
+## P1
+
+- [ ] **T-360** setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect
 
 ## P2
 
