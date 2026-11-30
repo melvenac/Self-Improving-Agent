@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 657,
+  "revision": 658,
   "project": {
     "name": "self-improving-agent"
   },
@@ -2782,21 +2782,6 @@
       "closed_rev": 586
     },
     {
-      "id": "T-323",
-      "title": "clark's /start still raises old_start_command after the 10-26 re-copy of ~/.claude/commands/start.md",
-      "priority": "P2",
-      "status": "done",
-      "opened_session": 174,
-      "closed_session": 175,
-      "supersedes": null,
-      "note": "s174 10-26. clark re-copied start.md/end.md from master 3049a96b at 05:01:31Z (backup ~/Worktrees/_archive/commands-20261026-0001); clark's next greeting, 05:56:53Z (session 14, build c9bf887), still carried old_start_command, streak 6 (greeting-metrics.jsonl). Alarm regex: greeting-metrics.ts:33 /^OLD \\/start/m on the report. Find which file served clark's /start (a ~/Worktrees/.claude/commands copy?) or why the report prints OLD /start. — s175 10-26 CLOSED, no longer reproduces: clark's next session after the 05:01Z re-copy, session 15 at 13:36:56Z (build fd40ea1), has alarm_streaks {} (sessions 13 and 14 had old_start_command 5 and 6). Cause NOT verified: most likely session 14's process predated the re-copy. Reopen if the alarm returns.",
-      "note_by": [
-        "0bbb03c4-d91d-496e-a6d5-43924f16405b",
-        "0147d7e6-acbf-49eb-bd66-534461b3098f"
-      ],
-      "closed_rev": 587
-    },
-    {
       "id": "T-324",
       "title": "greeting-metrics: pick_up_ids + open_questions on greeting rows (schema 1, additive) and a schema-2 outcome row from SessionEnd (first_action, first_action_match, ended), for the dashboard scorecard (agent-dashboard T-054)",
       "priority": "P2",
@@ -2946,13 +2931,15 @@
       "opened_session": 175,
       "closed_session": null,
       "supersedes": null,
-      "note": "s175 11-02. T-331's arm has been ON at 0.5 since 6c98303b (11-02). Arms in trigger_fires: injected = state 'injected'; withheld = state 'silent' AND query has a 'withheld:<ids>' token. Needs: (1) Prism: per-arm counts on the dashboard (clark relays; Aaron asked for it 11-01); (2) an outcome measure, e.g. whether the lesson's failure recurs later in the same session (the same pattern in a later command), per arm. Let data accumulate a week or two before any reading; 299 dominates (about half of injections). — s177 11-05: measure fixed BEFORE reading, in docs/loops/t334-measure-plan.md. Unit is the draw (session, entry) at first exposure, NOT the fire: an injected entry is deduped for the session and a withheld one refires, so 42 vs 184 fires came from 42 vs 58 draws. Outcome: a later match:/error-match: token for that entry in the same session, read identically in both arms; keyed draws only (about 80%). Arm instrument healthy: 100/100 draws reproduce, 0 pairs in both arms. No code change needed. First reading on or after 2026-11-16 with at least 200 keyed draws, else 11-23. Item 1 for Prism: dashboard counts must be per draw, not per fire. The arm comparison has not been computed; what was seen is listed in the plan. — s177 11-06 CORRECTION: 'keyed draws only (about 80%)' above is wrong. Recounted with a self-tested parser: 104 of 107 draws keyed; injected 45 (match 37, path 6, element 2), withheld 62 (match 51, path 10, element 1). The first count's regex lost its backslashes in a Bash heredoc and covered one arm. The read gate is now at least 200 draws in the primary classes (match or error-match; 88 on 11-06). Dashboard: Prism's T-083 takes per-draw counts with the path split and will not show recurrence. — s178 11-17 READING 1 (docs/loops/t334-reading-1.md; script docs/loops/t334/t334-read.cjs, run in gate mode first). 215 primary draws (gate 200), 0 pairs in both arms. Primary, a later match:/error-match: naming the entry: injected 57/106 (53.8%) vs withheld 67/109 (61.5%), diff -7.7 pts, session-cluster 95% CI [-20.8, +9.1] over 52 sessions. No detectable difference at this n. Without 299 the result is identical, because 299 has no primary draws (its injections come through element paths). error-match: had 0 later hits in both arms, too sparse to read. path-match: 11/14 vs 13/15. Per the plan, nothing changes on this result alone. Open: (a) a ruling on the arm (keep running at 0.5 for a second look, or end it); (b) Prism's T-083 per-draw dashboard counts. The seat-skip: tokens (1,353) are not covered by the plan; see the reading's notes. — s178: Aaron kept the arm at 0.5 (decision of 11-17). The second look is due around 2026-11-30, using the same script and labelled a second look.",
+      "note": "s175 11-02. T-331's arm has been ON at 0.5 since 6c98303b (11-02). Arms in trigger_fires: injected = state 'injected'; withheld = state 'silent' AND query has a 'withheld:<ids>' token. Needs: (1) Prism: per-arm counts on the dashboard (clark relays; Aaron asked for it 11-01); (2) an outcome measure, e.g. whether the lesson's failure recurs later in the same session (the same pattern in a later command), per arm. Let data accumulate a week or two before any reading; 299 dominates (about half of injections). — s177 11-05: measure fixed BEFORE reading, in docs/loops/t334-measure-plan.md. Unit is the draw (session, entry) at first exposure, NOT the fire: an injected entry is deduped for the session and a withheld one refires, so 42 vs 184 fires came from 42 vs 58 draws. Outcome: a later match:/error-match: token for that entry in the same session, read identically in both arms; keyed draws only (about 80%). Arm instrument healthy: 100/100 draws reproduce, 0 pairs in both arms. No code change needed. First reading on or after 2026-11-16 with at least 200 keyed draws, else 11-23. Item 1 for Prism: dashboard counts must be per draw, not per fire. The arm comparison has not been computed; what was seen is listed in the plan. — s177 11-06 CORRECTION: 'keyed draws only (about 80%)' above is wrong. Recounted with a self-tested parser: 104 of 107 draws keyed; injected 45 (match 37, path 6, element 2), withheld 62 (match 51, path 10, element 1). The first count's regex lost its backslashes in a Bash heredoc and covered one arm. The read gate is now at least 200 draws in the primary classes (match or error-match; 88 on 11-06). Dashboard: Prism's T-083 takes per-draw counts with the path split and will not show recurrence. — s178 11-17 READING 1 (docs/loops/t334-reading-1.md; script docs/loops/t334/t334-read.cjs, run in gate mode first). 215 primary draws (gate 200), 0 pairs in both arms. Primary, a later match:/error-match: naming the entry: injected 57/106 (53.8%) vs withheld 67/109 (61.5%), diff -7.7 pts, session-cluster 95% CI [-20.8, +9.1] over 52 sessions. No detectable difference at this n. Without 299 the result is identical, because 299 has no primary draws (its injections come through element paths). error-match: had 0 later hits in both arms, too sparse to read. path-match: 11/14 vs 13/15. Per the plan, nothing changes on this result alone. Open: (a) a ruling on the arm (keep running at 0.5 for a second look, or end it); (b) Prism's T-083 per-draw dashboard counts. The seat-skip: tokens (1,353) are not covered by the plan; see the reading's notes. — s178: Aaron kept the arm at 0.5 (decision of 11-17). The second look is due around 2026-11-30, using the same script and labelled a second look. — s179 11-30 SECOND LOOK (docs/loops/t334-reading-2.md, same script, unedited, cumulative 11-02..11-30T04:21Z): 359 primary draws, 0 pairs in both arms. Primary injected 101/180 (56.1%) vs withheld 110/179 (61.5%), -5.3 pts, CI [-14.9, +4.5] over 82 sessions: no detectable difference; same direction as reading 1, interval narrowed from ~30 to ~19 pts. Without 299 identical; error-match 0/0; path-match 19/25 vs 22/27. RULED D-167 (Aaron, typed in Atlas's window): end the arm, inject all. PR #1175 (head a9ed1889, CI test SUCCESS, CLEAN) sets withhold_fraction 0 (config + W3 pin; setup-env keeps the arm-off hook copy) and carries the reading-2 doc. NOT MERGED: Atlas's pr-merge.sh call was refused by this session's permission classifier; the merge is Aaron's. Close after merge, clark's main-tree rebuild and the live check (predicted).",
       "note_by": [
         "0147d7e6-acbf-49eb-bd66-534461b3098f",
         "6f5b8a9d-429d-4c93-99a4-996634877932",
-        "a7111bb2-0767-43ec-bd4e-a5192a3f957f"
+        "a7111bb2-0767-43ec-bd4e-a5192a3f957f",
+        "050755e2-56ab-432d-833f-f7d56e60aeae"
       ],
-      "closed_rev": null
+      "closed_rev": null,
+      "predicted": "After #1175 merges and the main tree is rebuilt, trigger_fires rows created after the rebuild carry no withheld: token, and every would-be injection on a match is state 'injected'."
     },
     {
       "id": "T-335",
@@ -3144,9 +3131,10 @@
       "opened_session": 178,
       "closed_session": null,
       "supersedes": null,
-      "note": "S178 review of the six planner greetings after the 11-17 Claude Code roll. Beam: READS OWED (5), read AGENT.md only before FLAGS; tb3-brief, jg1-brief and ps2c-reply unread and unmentioned. Prism: READS OWED (3), read none before FLAGS, unmentioned. Relay, Maker and Herald read theirs and said so. The line is advice with no instrument behind it. Fix options, deterministic first: ob_start records owed reads for the session and the recall-trigger PostToolUse hook (or ob_state's first write) reports the ones not yet opened; or the briefing asks for the FLAGS line to name each owed read as read or deferred. Test: a session that writes state with an owed read unopened gets the reminder once. — s178: built as t348/t348b. PR #1141 (CAND 796b4fcc) has QA ACCEPT-WITH-NOTES (job 1311); refreshed head e5e9aff2 had CI green and the reviewed patch-id. NOT MERGED: merge command denied by the permission classifier, waiting on Aaron. Design as built: an unconditional once-per-session reminder on the first applied ob_state write ('READS OWED at start (N), confirm each was read: ...'), not a check, because nothing in SIA records a Read (the recall-trigger hook never sees Read; role-reads.local.json records what ob_start printed). Store: .reads-owed.json in the per-project end-record directory. Accepted limit: a second session started in the same checkout erases the first one's unprinted reminder. Round 1 (job 1301) REJECT was two surviving mutants, tests only. Review notes for a follow-up row: the 7th and 8th recorded paths are pinned by count only. Superseded PR #1135 closed. — s178 11-17: merged as #1141 (224b79de) on Aaron's typed word, QA ACCEPT-WITH-NOTES job 1311 on 796b4fcc, same patch-id after refresh, CI green. Live check NOT DONE: the only start since the rebuild had 'READS OWED: none', so no reminder was due. Close at the first start that lists a read owed, when the first applied ob_state prints 'READS OWED at start (N), confirm each was read: ...' once.",
+      "note": "S178 review of the six planner greetings after the 11-17 Claude Code roll. Beam: READS OWED (5), read AGENT.md only before FLAGS; tb3-brief, jg1-brief and ps2c-reply unread and unmentioned. Prism: READS OWED (3), read none before FLAGS, unmentioned. Relay, Maker and Herald read theirs and said so. The line is advice with no instrument behind it. Fix options, deterministic first: ob_start records owed reads for the session and the recall-trigger PostToolUse hook (or ob_state's first write) reports the ones not yet opened; or the briefing asks for the FLAGS line to name each owed read as read or deferred. Test: a session that writes state with an owed read unopened gets the reminder once. — s178: built as t348/t348b. PR #1141 (CAND 796b4fcc) has QA ACCEPT-WITH-NOTES (job 1311); refreshed head e5e9aff2 had CI green and the reviewed patch-id. NOT MERGED: merge command denied by the permission classifier, waiting on Aaron. Design as built: an unconditional once-per-session reminder on the first applied ob_state write ('READS OWED at start (N), confirm each was read: ...'), not a check, because nothing in SIA records a Read (the recall-trigger hook never sees Read; role-reads.local.json records what ob_start printed). Store: .reads-owed.json in the per-project end-record directory. Accepted limit: a second session started in the same checkout erases the first one's unprinted reminder. Round 1 (job 1301) REJECT was two surviving mutants, tests only. Review notes for a follow-up row: the 7th and 8th recorded paths are pinned by count only. Superseded PR #1135 closed. — s178 11-17: merged as #1141 (224b79de) on Aaron's typed word, QA ACCEPT-WITH-NOTES job 1311 on 796b4fcc, same patch-id after refresh, CI green. Live check NOT DONE: the only start since the rebuild had 'READS OWED: none', so no reminder was due. Close at the first start that lists a read owed, when the first applied ob_state prints 'READS OWED at start (N), confirm each was read: ...' once. — s179 11-29: live check still not done; this start (session 179) again printed 'READS OWED: none'.",
       "note_by": [
-        "a7111bb2-0767-43ec-bd4e-a5192a3f957f"
+        "a7111bb2-0767-43ec-bd4e-a5192a3f957f",
+        "050755e2-56ab-432d-833f-f7d56e60aeae"
       ],
       "closed_rev": null
     },
@@ -3270,9 +3258,10 @@
       "opened_session": 178,
       "closed_session": null,
       "supersedes": null,
-      "note": "Aaron approved 2026-11-19 in clark's window (AskUserQuestion answer \"Yes, fleet-only first (Recommended)\", read by Atlas in clark's transcript at 20:22:47Z). Origin: clark measured seat transcripts (C:/Users/melve/Worktrees/codemode-trial/ctx-trend.mjs, ctx-trend-findings.md) after Aaron noticed planner context windows lasting longer. Atlas's review: the script measures workload (calls per week), not window life; the last week was partial; `seen` is per file so resumed sessions may double count; tool-result size is a mean. Scope: fleet-only script under the SIA repo's scripts/, not an open-brain CLI feature. It appends one row per seat per CLOSED ISO week to a jsonl: windows (spans between compact_boundary or session start/end), median calls / user turns / hours per window, context at compaction, first-call context per session, median and p90 growth per call and tool-result chars per call, sidechain share, model id, Claude Code version; message ids deduplicated across all files of a seat. A dated change log sits beside it, seeded with: code mode A/B on dashboard t139 (11-19, not adopted), CC 2.1.329 on the QA PC and Lenovo (11-19). Check H1 first (model or window size change: model per week and context at each compaction). Runs weekly on the desktop, off-peak (clark's ruling 11-19: it only streams local files). DONE when four weekly rows exist and one named change has a before/after read from them. Open with Aaron (clark's): raising cleanupPeriodDays so transcripts are kept longer; without it the history is about 30 days. — s178 11-19: built and reviewed in two rounds. Round one (brief docs/loops/t357-brief.md, build job 1529, PR #1160) was REJECTED by review job 1530: appendRows glued a new row to a last line with no newline, after which a rerun rewrote a closed week from whatever transcripts remained; and a null config exited 1 with a stack. #1160 closed. Round two (docs/loops/t357b-brief.md, build job 1531, PR #1163, CAND d19c4f6c759acee7dcc14291a762f0cb2209baad on START 7420a541) fixes both, merges folders that share a seat name, reports an unreadable seat without stopping the others (that seat writes no row that run), makes --note respect --dry-run, and refuses a --now without a zone; 20 rows, 41 mutants all red. Review job 1532: ACCEPT-WITH-NOTES, no findings; full suite 5066 passed, only the known D4 red. NOT merged: waits for Aaron's word. Notes left for a follow-up if they bite: a failure on the out file itself is uncaught (stack, exit 1); seat names are matched exactly (a trailing space makes a second seat); --now's zone test only checks the end of the string; CM-20's TZ child processes were not observed on Windows. Measured premises worth keeping: context at compaction is not constant (atlas 201K-562K, clark 201K-761K; atlas weekly median 320K, 261K, 212K, 245K on one model id); 0 of 44,197 message ids repeat across files of a seat; a turn typed mid-work is a queued_command attachment, not a user record. Ruled: output lives under ~/.claude/open-brain/ (context-metrics.jsonl, context-changes.md, context-metrics.config.json), not in the repo; DONE means four rows per seat written by four scheduled weekly runs AFTER the merge plus one named before/after; the oldest week of the first run may be cut short by cleanup and is not a 'before'. After merge: Atlas writes the config, adds the two seed notes (code mode A/B on dashboard t139 not adopted; Claude Code 2.1.329 on the QA PC and Lenovo; both 2026-11-19), does the first run; clark schedules the weekly run. No rebuild needed (nothing under open-brain/src). — s178 11-19: MERGED on Aaron's word (\"Merge both.\"): PR #1163 refreshed to 9f3f50a4 (same patch-id as the reviewed d19c4f6c, CI SUCCESS), merge commit e44c28e8e39ff346bf2b2e5f46664fe6abf011b3. After-merge steps done by Atlas on the desktop: ~/.claude/open-brain/context-metrics.config.json written (eight seats), three change-log notes added to context-changes.md (the two seeds and a note that the first run's rows come from history and each seat's oldest week is not a 'before'), first run wrote 31 rows to context-metrics.jsonl (clark, relay, maker, atlas, courier 4 weeks each; prism 5; beam, herald 3), an immediate rerun wrote 0. The run used the merged blob b000f477 extracted from e44c28e8 because the sparse planner tree has no scripts/ and the main checkout was at 697cf5d7. First reading, from history and with few compactions per week, so weak: it does NOT show windows lasting longer. clark: median calls per compacted window 607, 421.5, 149, 349 for weeks 10-19, 10-26, 11-02, 11-09; context at compaction 761K, 517K, 291K, 428K; growth per call 774, 765, 843, 920. atlas: calls per window 186, 191, 60, 152; context at compaction 320K, 261K, 212K, 245K. First-call context is flat (clark 66K-71K, atlas 73K-76K). STILL OPEN: clark schedules the weekly run from a checkout at or after e44c28e8; done = four rows per seat written by scheduled weekly runs (first expected for week 2026-11-16, after Monday 11-23 00:00 UTC) plus one named before/after.",
+      "note": "Aaron approved 2026-11-19 in clark's window (AskUserQuestion answer \"Yes, fleet-only first (Recommended)\", read by Atlas in clark's transcript at 20:22:47Z). Origin: clark measured seat transcripts (C:/Users/melve/Worktrees/codemode-trial/ctx-trend.mjs, ctx-trend-findings.md) after Aaron noticed planner context windows lasting longer. Atlas's review: the script measures workload (calls per week), not window life; the last week was partial; `seen` is per file so resumed sessions may double count; tool-result size is a mean. Scope: fleet-only script under the SIA repo's scripts/, not an open-brain CLI feature. It appends one row per seat per CLOSED ISO week to a jsonl: windows (spans between compact_boundary or session start/end), median calls / user turns / hours per window, context at compaction, first-call context per session, median and p90 growth per call and tool-result chars per call, sidechain share, model id, Claude Code version; message ids deduplicated across all files of a seat. A dated change log sits beside it, seeded with: code mode A/B on dashboard t139 (11-19, not adopted), CC 2.1.329 on the QA PC and Lenovo (11-19). Check H1 first (model or window size change: model per week and context at each compaction). Runs weekly on the desktop, off-peak (clark's ruling 11-19: it only streams local files). DONE when four weekly rows exist and one named change has a before/after read from them. Open with Aaron (clark's): raising cleanupPeriodDays so transcripts are kept longer; without it the history is about 30 days. — s178 11-19: built and reviewed in two rounds. Round one (brief docs/loops/t357-brief.md, build job 1529, PR #1160) was REJECTED by review job 1530: appendRows glued a new row to a last line with no newline, after which a rerun rewrote a closed week from whatever transcripts remained; and a null config exited 1 with a stack. #1160 closed. Round two (docs/loops/t357b-brief.md, build job 1531, PR #1163, CAND d19c4f6c759acee7dcc14291a762f0cb2209baad on START 7420a541) fixes both, merges folders that share a seat name, reports an unreadable seat without stopping the others (that seat writes no row that run), makes --note respect --dry-run, and refuses a --now without a zone; 20 rows, 41 mutants all red. Review job 1532: ACCEPT-WITH-NOTES, no findings; full suite 5066 passed, only the known D4 red. NOT merged: waits for Aaron's word. Notes left for a follow-up if they bite: a failure on the out file itself is uncaught (stack, exit 1); seat names are matched exactly (a trailing space makes a second seat); --now's zone test only checks the end of the string; CM-20's TZ child processes were not observed on Windows. Measured premises worth keeping: context at compaction is not constant (atlas 201K-562K, clark 201K-761K; atlas weekly median 320K, 261K, 212K, 245K on one model id); 0 of 44,197 message ids repeat across files of a seat; a turn typed mid-work is a queued_command attachment, not a user record. Ruled: output lives under ~/.claude/open-brain/ (context-metrics.jsonl, context-changes.md, context-metrics.config.json), not in the repo; DONE means four rows per seat written by four scheduled weekly runs AFTER the merge plus one named before/after; the oldest week of the first run may be cut short by cleanup and is not a 'before'. After merge: Atlas writes the config, adds the two seed notes (code mode A/B on dashboard t139 not adopted; Claude Code 2.1.329 on the QA PC and Lenovo; both 2026-11-19), does the first run; clark schedules the weekly run. No rebuild needed (nothing under open-brain/src). — s178 11-19: MERGED on Aaron's word (\"Merge both.\"): PR #1163 refreshed to 9f3f50a4 (same patch-id as the reviewed d19c4f6c, CI SUCCESS), merge commit e44c28e8e39ff346bf2b2e5f46664fe6abf011b3. After-merge steps done by Atlas on the desktop: ~/.claude/open-brain/context-metrics.config.json written (eight seats), three change-log notes added to context-changes.md (the two seeds and a note that the first run's rows come from history and each seat's oldest week is not a 'before'), first run wrote 31 rows to context-metrics.jsonl (clark, relay, maker, atlas, courier 4 weeks each; prism 5; beam, herald 3), an immediate rerun wrote 0. The run used the merged blob b000f477 extracted from e44c28e8 because the sparse planner tree has no scripts/ and the main checkout was at 697cf5d7. First reading, from history and with few compactions per week, so weak: it does NOT show windows lasting longer. clark: median calls per compacted window 607, 421.5, 149, 349 for weeks 10-19, 10-26, 11-02, 11-09; context at compaction 761K, 517K, 291K, 428K; growth per call 774, 765, 843, 920. atlas: calls per window 186, 191, 60, 152; context at compaction 320K, 261K, 212K, 245K. First-call context is flat (clark 66K-71K, atlas 73K-76K). STILL OPEN: clark schedules the weekly run from a checkout at or after e44c28e8; done = four rows per seat written by scheduled weekly runs (first expected for week 2026-11-16, after Monday 11-23 00:00 UTC) plus one named before/after. — s179 11-29: scheduled run 1 of 4 checked. clark's Clark-ctx-metrics-weekly ran Mon 2026-11-23 08:15:00Z and wrote 8 rows for week 2026-11-16, one per configured seat (clark, relay, maker, beam, prism, atlas, courier, herald); 0 seat|week duplicates across all 39 rows, and the run wrote none of the 31 existing weeks again (generated_at 11-20 x31, 11-23 x8), which is the rerun-writes-0 property shown by the scheduled run itself. Week 11-16: calls per compacted window median clark 130, atlas 118; context at compaction clark 287K, atlas 286K. Remaining: scheduled rows for weeks 11-23, 11-30, 12-07 (runs 11-30, 12-07, 12-14) plus one named before/after.",
       "note_by": [
-        "a7111bb2-0767-43ec-bd4e-a5192a3f957f"
+        "a7111bb2-0767-43ec-bd4e-a5192a3f957f",
+        "050755e2-56ab-432d-833f-f7d56e60aeae"
       ],
       "closed_rev": null
     },
@@ -3291,6 +3280,21 @@
       "closed_rev": 656,
       "predicted": "Live check on the merged build (52b33e7d): with this field set, close_task on T-358 without observed is refused with the spec's message and the revision does not move; close_task with observed succeeds and the record keeps both fields.",
       "observed": "Held on the live build at 52b33e7d (clark's REBUILT, server swapped through build-proxy with no reconnect). predicted set at rev 655 and printed 'T-358 predicted SET: 235 chars'. close_task without observed was refused with the spec's exact message; revision stayed 655, nothing written. This close carries observed. Not checked live: that a view prints neither field (by design), and reopen_task keeping both fields."
+    },
+    {
+      "id": "T-359",
+      "title": "ob_state: refuse whitespace-only predicted/observed, and refuse overwriting observed once set (T-358 review N1 + N5)",
+      "priority": "P3",
+      "status": "open",
+      "opened_session": 179,
+      "closed_session": null,
+      "supersedes": null,
+      "note": "Aaron 11-30 (typed, Atlas s179 AskUserQuestion 'Open task, N1+N5 (Recommended)'). From the T-358 review (docs/loops/t358-review-brief.md): N1, whitespace-only predicted/observed is accepted, so close_task's 'observed required' rule is met by '  '; N5, update_task can overwrite observed once set. Fix: trim-then-nonempty on both fields in open_task/update_task/close_task; update_task refuses observed when one is already set (a correction goes through reopen_task or an explicit replace flag - decide in the brief). Tests: blank and whitespace refused for each op; second observed refused; first observed accepted. Small; batch with the next SIA build. N2 (no size cap) and N3 (three test gaps) stay review notes.",
+      "note_by": [
+        "050755e2-56ab-432d-833f-f7d56e60aeae"
+      ],
+      "closed_rev": null,
+      "predicted": "After the build, ob_state refuses predicted/observed values that are empty after trim and refuses a second observed on the same task, and close_task can no longer be satisfied by a whitespace observed."
     }
   ],
   "verified": [
@@ -6702,6 +6706,12 @@
       "title": "Aaron 11-18 (typed 'yes', Atlas s178): /bootstrap turns the greeting features on by default for new projects (T-353)",
       "date": "2026-11-18",
       "note": "Aaron typed 'yes' in Atlas's window to Atlas's question. /bootstrap writes .agents/SYSTEM/greeting.json only when the file is absent (never overwrites), with the flag set the fleet runs (handoff_caps off), and the template's ignore rules get an exception so the file is tracked. The brief is pinned only after Herald's and Beam's first greetings with the full set are read, so a flag that reads badly in a bare project is left out of the default."
+    },
+    {
+      "id": "D-167",
+      "title": "Aaron 11-30 (typed, Atlas s179 AskUserQuestion 'End arm, inject all (Recommended)'): end the recall trigger's withheld arm; withhold_fraction 0, every matched lesson is injected (T-334)",
+      "date": "2026-11-30",
+      "note": "Asked after the T-334 second look (docs/loops/t334-reading-2.md, on PR #1175): primary injected 101/180 (56.1%) vs withheld 110/179 (61.5%), -5.3 pts, CI [-14.9, +4.5], 82 sessions, cumulative from 11-02; no detectable difference. Options offered: end the arm (recommended), keep at 0.5 with a third look ~12-28, lower to 0.2. Reason given: halving the interval needs ~4x the data (~3 months), and the measure is command-shape recurrence, not mistake recurrence. Shipped as PR #1175 (config + test only). Also 11-30, same window: 'Open task, N1+N5 (Recommended)' -> T-359."
     }
   ],
   "handoffs": [
@@ -6777,62 +6787,6 @@
       "session_uuid": "734793c2-bd4c-48e0-98e9-f9ca5f478ab9",
       "checkout": "sia-builder",
       "first_rev": 263
-    },
-    {
-      "seat": "planner",
-      "pick_up": "Roll at Aaron's word (2026-10-11 23:00Z, clark's window, verified: 'yes, merge. Let's roll all agents on the desktop when ready.'). Open SIA code PRs, all planner-ACCEPTed and reviewed, all BEHIND master: #576 T-245 r4 (2ce8eeb5; CC Opus review CHANGES -> r4 fixed), #579 T-253 (72f384a3; grok-audit APPROVE of 4349c14c, identical patch-id), #580 T-252 (4f607a6f; grok-audit APPROVE of 6e3374d5, identical patch-id), #588 T-256 r2 (49899106; CC Opus review CHANGES -> r2 fixed). Aaron's 'yes, merge' was relayed to clark; clark merges. Before EACH merge: gh pr update-branch, prove the PR's own diff unchanged (git patch-id --stable of merge-base..old vs origin/master..new; src/tests diff old..new empty), wait CI test, send clark the new head. #595 T-257 (da164982, tests-only): SG-1 merge by clark when grok-audit's review of da164982 (job posted, atlas<->grok-audit room) APPROVEs and CI passes. After #576 merges + SIA rebuild: T-245 A4 live (doubled Cursor start/end: one claim, one feedback row, one shadow line; a resume within 120 s is NOT skipped; BOTH doubled payloads carry cursor_version), then the D-148 recall-effect analysis per docs/loops/recall-effect-design-2026-10-11.md (uncommitted local run; anchor = transcript attachment toolUseID).",
-      "watch_out": [
-        "Every merge sends the other open PRs BEHIND: update-branch each just before its own merge, never in bulk.",
-        "SG-1 needs a review naming the EXACT head: update-branch BEFORE posting a review job.",
-        "Headless CC / desktop one-offs have no hub key: dispatch text inside the brief and an ABSOLUTE reply path; run logs are UTF-16.",
-        "Grok bots: <=3 queued per bot; a doubled 'SIA JOB:' prefix was a VM-side parser bug fixed by Argus 10-11 (turn 130), do not resend.",
-        "Local runs of sync tests hang in record-erasure (T-259) and three tests read the developer machine (T-260): re-run a red file at the base before calling it a regression; CI is the full-suite gate.",
-        "Until T-257 (#595) merges, end-fix-r3-pins R7 is red in any CC-hosted local run."
-      ],
-      "open_questions": [
-        "T-194: Aaron to choose (a) Aaron approves each PR, (b) a planner bot account, or (c) block force-push + require CI, no approval. Planner recommends (c) now, (b) later.",
-        "T-258 (doubled-hook residuals), T-259 (record-erasure /sync hang, P2), T-260 (tests reading the dev machine, P3): next CC briefs after the roll; T-259 first, it blocks local sync-test runs."
-      ],
-      "session": 167,
-      "loop_state": {
-        "open_prs": [
-          {
-            "ref": "#576",
-            "qa_status": "accepted",
-            "note": "T-245 r4 2ce8eeb5; Aaron merge; update-branch first"
-          },
-          {
-            "ref": "#579",
-            "qa_status": "accepted",
-            "note": "T-253 72f384a3; Aaron merge; update-branch first"
-          },
-          {
-            "ref": "#580",
-            "qa_status": "accepted",
-            "note": "T-252 4f607a6f; Aaron merge; update-branch first"
-          },
-          {
-            "ref": "#588",
-            "qa_status": "accepted",
-            "note": "T-256 r2 49899106; Aaron merge; update-branch first"
-          },
-          {
-            "ref": "#595",
-            "qa_status": "in_progress",
-            "note": "T-257 da164982 tests-only; SG-1 on grok-audit APPROVE + CI"
-          }
-        ],
-        "frozen_sha": null,
-        "questions_for_aaron": [
-          "T-194 option (a)/(b)/(c)"
-        ],
-        "rulings": [
-          "s167: T-245 r4 ACCEPT (Opus review CHANGES -> r4); T-253, T-252 ACCEPT (grok-audit APPROVE); T-256 r2 ACCEPT (Opus review CHANGES -> r2); T-242 merged #585 under SG-1, CLOSED; T-244 CLOSED not built (no users); D-150 fleet routing (CC dev, Grok review, Cursor reserve); opened T-256..T-260; recall-effect design landed for D-148."
-        ]
-      },
-      "session_uuid": "6646f34e-175c-4a4e-a39b-a2878070946b",
-      "checkout": "sia-planner",
-      "first_rev": 376
     },
     {
       "seat": "planner",
@@ -7307,6 +7261,47 @@
       "checkout": "sia-planner",
       "first_rev": 635,
       "written_rev": 657
+    },
+    {
+      "seat": "planner",
+      "pick_up": "PR #1175 (T-334: withhold_fraction 0.5 -> 0, D-167, plus docs/loops/t334-reading-2.md) is green and CLEAN at head a9ed1889 but NOT MERGED: Atlas's pinned merge was refused by its session's permission classifier, so the merge is Aaron's. After merge: clark's main-tree rebuild, then the T-334 live check (no withheld: tokens in trigger_fires after the rebuild) and close T-334 with observed. T-357: run 1 of 4 verified (week 11-16, 8 rows); next scheduled runs 11-30, 12-07, 12-14. T-336's last owed item seen s179: Clark's greeting-metrics rows since a97e120 (11-10, 11-17, 11-27) have missing_pointers [] (PASS; T-336 is done so the note could not take it). New T-359 (N1+N5) is small and batches with the next SIA build. Then the backlog by priority.",
+      "watch_out": [
+        "Use `predicted` on a task when its change claims an effect; such a task cannot close without `observed`. Seats swap to a new build on their next open-brain call (build-proxy, T-315), so no manual reconnect is needed after clark's REBUILT.",
+        "T-358 review notes N2 (no size cap) and N3 (three test gaps) are not fixed and have no task; N1 and N5 are T-359.",
+        "A build brief that adds a test file must stage it (git add -N) before its full-suite step, or s4-guards D1b goes red.",
+        "Live checks still owed: T-348 (needs a start that lists a read owed), T-339 (next Beam skills-audit). Herald and Beam first-greeting reports not yet read. Review tasks open: T-345 to T-347, T-349 to T-351, T-354, T-355.",
+        "open-brain/tests/trigger/no-network.test.ts:142 still says 'the arm is ON in the shipped policy'; stale comment after #1175, harmless (the row sets 0 itself).",
+        "T-046 is listed MAYBE SHIPPED but is a recurrence guard for an upstream defect (s168 note); do not close it on the commit mentions.",
+        "Later candidates from arXiv 2611.18856, named in T-358's note and not started: provenance on rules and hooks, a 'does it still fire' pass at a model change, grouping attempts under a recurring problem."
+      ],
+      "open_questions": [
+        "Merge PR #1175 (T-334 arm off, config + test, CI green at a9ed1889)? Atlas's merge was refused by its permission settings.",
+        "T-356: are third-party installs in scope, so the 'WAITING ON AARON' label should become configurable?",
+        "Asked in clark's window: should ops.mjs exclude its own process from local process counts?"
+      ],
+      "session": 179,
+      "loop_state": {
+        "open_prs": [
+          {
+            "ref": "#1175",
+            "qa_status": "not_required",
+            "note": "T-334 end withheld arm, D-167; config+tests only (D-135); CI test SUCCESS, CLEAN at a9ed1889; awaiting merge"
+          }
+        ],
+        "frozen_sha": null,
+        "questions_for_aaron": [
+          "Merge PR #1175?",
+          "T-356: third-party installs in scope?"
+        ],
+        "rulings": [
+          "D-167: end the T-334 withheld arm (withhold_fraction 0).",
+          "T-359 opened for T-358 review N1+N5 on Aaron's word."
+        ]
+      },
+      "session_uuid": "050755e2-56ab-432d-833f-f7d56e60aeae",
+      "checkout": "sia-planner",
+      "first_rev": 658,
+      "written_rev": 658
     }
   ],
   "sessions": [
@@ -7333,14 +7328,6 @@
       "seat": "developer",
       "checkout": "sia-builder",
       "first_rev": 263
-    },
-    {
-      "n": 167,
-      "date": "2026-10-11",
-      "uuid": "6646f34e-175c-4a4e-a39b-a2878070946b",
-      "seat": "planner",
-      "checkout": "sia-planner",
-      "first_rev": 376
     },
     {
       "n": 168,
@@ -7425,6 +7412,15 @@
       "checkout": "sia-planner",
       "first_rev": 635,
       "last_work_rev": 656
+    },
+    {
+      "n": 179,
+      "date": "2026-11-29",
+      "uuid": "050755e2-56ab-432d-833f-f7d56e60aeae",
+      "seat": "planner",
+      "checkout": "sia-planner",
+      "first_rev": 658,
+      "last_work_rev": 658
     }
   ]
 }
