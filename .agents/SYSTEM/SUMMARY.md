@@ -1,7 +1,7 @@
 # Project Summary
 
 <!-- state:begin -->
-<!-- generated from .agents/state.json rev 658 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 659 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 > **Status:** v0.45.0 — D-145 (Aaron 10-11): SIA loop at normal pace; work the backlog by priority. 10-16 (Aaron, typed): dev resumes on all 4 projects; his focus is Makerspace and the A2A hub. Current thread (planner, s177 11-06): no P0/P1 tasks; T-334's first reading is on or after 2026-11-16, per docs/loops/t334-measure-plan.md.
 
 ## What's working
@@ -179,11 +179,11 @@ THE IRONY IS THE POINT AND IT BELONGS IN THIS GAP: an amendment to the gap about
 
 ## What's next
 
+- [P1] T-360 setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect
 - [P2] T-046 Cursor + Git Bash: PowerShell hook wrapper fail-closes every tool
 - [P2] T-191 Per-seat greeting profiles: ob_start renders what each seat needs, from a data file, and names every section it omits
 - [P2] T-334 Recall trigger per-arm outcomes: do withheld and injected fires differ in what the session does next (T-331's comparison; dashboard counts with Prism)
 - [P2] T-357 Context efficiency per seat: a weekly recorded metric with a change log
-- [P3] T-261 Physically split core and memory into separate packages (after T-154; D-151)
 
 ## Decisions
 

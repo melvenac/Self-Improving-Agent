@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 658,
+  "revision": 659,
   "project": {
     "name": "self-improving-agent"
   },
@@ -3295,6 +3295,21 @@
       ],
       "closed_rev": null,
       "predicted": "After the build, ob_state refuses predicted/observed values that are empty after trim and refuses a second observed on the same task, and close_task can no longer be satisfied by a whitespace observed."
+    },
+    {
+      "id": "T-360",
+      "title": "setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect",
+      "priority": "P1",
+      "status": "open",
+      "opened_session": 179,
+      "closed_session": null,
+      "supersedes": null,
+      "note": "Reported 11-30 by clark from the QA PC Members install (seat grumpy, at 0929087): open-brain never connected; grumpy worked around it with `claude mcp add --scope user open-brain -- node <SIA>/open-brain/build/server.js` (then Connected). Atlas verified s179 on origin/master d34865ed: scripts/setup.mjs:106-139 registerMcpServer writes ONLY path.join(CLAUDE_DIR, '.mcp.json'); Claude Code reads user-scope servers from ~/.claude.json mcpServers (a .mcp.json is read only at a project root). The desktop works only because ~/.claude.json already holds a hand-made open-brain entry, so nothing here showed the defect. README.md:65 gives the same wrong path ('~/.claude/.mcp.json or ~/.claude/settings.json'). RULING (Atlas, planner): register through the CLI, not by writing ~/.claude.json (a running Claude Code rewrites that file, so a direct write races it). Shape for the brief: if `claude` is on PATH, `claude mcp get open-brain` decides: absent -> `claude mcp add --scope user open-brain -- node <serverPath>`; present with a different path -> remove --scope user then add; same path -> SKIP. Also remove a user-scope open-brain-knowledge if present. If `claude` is not on PATH: WARN and print the exact command for the user, do not write a file. Stop writing ~/.claude/.mcp.json; leave an existing one alone. Fix README.md:65. Tests: stub the claude CLI (PATH shim) and assert the argv for absent/different/same/no-CLI; no test may touch the real ~/.claude.json. Check /sync's mcp-command-paths check (open-brain/src/pipelines/sync/checks.ts ~1087) reads user scope from ~/.claude.json and does not expect ~/.claude/.mcp.json. Cursor registration (setup.mjs:215, ~/.cursor/mcp.json) is a separate path and not in scope.",
+      "note_by": [
+        "050755e2-56ab-432d-833f-f7d56e60aeae"
+      ],
+      "closed_rev": null,
+      "predicted": "After the fix, a fresh `node scripts/setup.mjs` on a machine with no open-brain entry leaves `claude mcp get open-brain` reporting a user-scope server at <SIA>/open-brain/build/server.js, and a new Claude Code session there lists open-brain as connected without any hand step; a second setup run prints SKIP."
     }
   ],
   "verified": [
@@ -7415,12 +7430,12 @@
     },
     {
       "n": 179,
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "uuid": "050755e2-56ab-432d-833f-f7d56e60aeae",
       "seat": "planner",
       "checkout": "sia-planner",
       "first_rev": 658,
-      "last_work_rev": 658
+      "last_work_rev": 659
     }
   ]
 }
