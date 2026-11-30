@@ -40,11 +40,12 @@ process.env.OPEN_BRAIN_ACTIVE_SESSION = join(stateDir, "active-session.json");
 // import time, so it must be set here rather than inside a test.
 process.env.KNOWLEDGE_V2_DB = join(stateDir, "knowledge-v2.db");
 
-// T-331 (Aaron 11-01, the withheld arm ON at 0.5): the shipped recall-trigger.json withholds about half of all
-// would-be injections, drawn by a hash of the session uuid and the ids. A spawned hook reads TRIGGER_POLICY_DIR before
+// T-331 (Aaron 11-01, the withheld arm ON at 0.5; OFF at 0 since 11-30, T-334): when the shipped recall-trigger.json
+// withholds, it withholds a share of would-be injections drawn by a hash of the session uuid and the ids. This copy is
+// kept so a later arm cannot flip hook tests on their fixed sessions' draws. A spawned hook reads TRIGGER_POLICY_DIR before
 // the shipped file, so every hook a test spawns gets the shipped policy with the arm OFF, and a test of injection
 // mechanics does not pass or fail on its fixed session's draw (the SIM found 11 such rows, docs/loops/t331on-sim.md).
-// In-process loadPolicy() ignores the variable, so t331-withheld-arm W3 still reads the shipped 0.5, and a test that
+// In-process loadPolicy() ignores the variable, so t331-withheld-arm W3 still reads the shipped value, and a test that
 // passes its own TRIGGER_POLICY_DIR still wins. The arm itself is pinned by tests/trigger/t331-withheld-arm.test.ts.
 const armOffPolicyDir = join(stateDir, "trigger-policy-arm-off");
 mkdirSync(armOffPolicyDir);

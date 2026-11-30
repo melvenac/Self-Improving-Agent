@@ -72,8 +72,8 @@ describe('T-331 withheld arm', () => {
     expect(recallCount()).toBe(1);
   });
 
-  it('W3: ON since 11-01 (Aaron): the shipped policy says 0.5, an absent field injects, and the schema refuses out-of-range values', () => {
-    expect(loadPolicy().withhold_fraction).toBe(0.5);
+  it('W3: OFF since 11-30 (Aaron, T-334 second look; ON at 0.5 from 11-01): the shipped policy says 0, an absent field injects, and the schema refuses out-of-range values', () => {
+    expect(loadPolicy().withhold_fraction).toBe(0);
     const outcome = runTrigger({ db, sessionUuid: SESSION, command: G039, policy: BASE });
     expect(outcome.state).toBe('injected');
     expect(outcome.withheldIds).toBeUndefined();
