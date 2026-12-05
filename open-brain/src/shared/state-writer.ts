@@ -632,14 +632,24 @@ function editNote(t: Task, op: { append_note?: string; replace_note?: string; re
   return null;
 }
 
+/** T-359 (T-358 review N1): the refusal for a predicted or observed that is empty once trimmed. */
+const blankEffect = (id: string, field: "predicted" | "observed"): string => `${id} ${field} is blank; write the effect in words`;
+
 /**
  * T-358: a task's predicted and observed effect, on update_task (`closing` false) and close_task (`closing` true).
  * Returns the refusal, or null after applying. Every rule is checked before anything is set, and each set is printed
  * with its size on the same lines as a note change, dry run included.
  */
 function editEffect(t: Task, op: { predicted?: string; observed?: string }, ctx: OpContext, closing: boolean): string | null {
+  // T-359 N1: `min(1)` lets "  " through, and a blank observed would meet the close rule.
+  if (op.predicted !== undefined && op.predicted.trim() === "") return blankEffect(t.id, "predicted");
+  if (op.observed !== undefined && op.observed.trim() === "") return blankEffect(t.id, "observed");
   if (op.predicted !== undefined && t.observed !== undefined) {
     return `${t.id} already has an observed effect; a prediction cannot change after the result is recorded`;
+  }
+  // T-359 N5: update_task cannot overwrite a recorded result. close_task still may, after reopen_task (T-358 E17).
+  if (!closing && op.observed !== undefined && t.observed !== undefined) {
+    return `${t.id} already has an observed effect; update_task cannot replace it (reopen_task, then close_task with the new observed)`;
   }
   if (op.observed !== undefined && t.predicted === undefined && op.predicted === undefined) {
     return `${t.id} has no predicted effect to compare with; set predicted first`;
@@ -665,6 +675,7 @@ function applyOne(s: State, op: StateOp, ctx: OpContext): OpResult {
       const id = op.id ?? nextId("T", s.tasks.map((t) => t.id));
       if (s.tasks.some((t) => t.id === id)) return { ok: false, error: `task ${id} already exists` };
       if (op.supersedes && !s.tasks.some((t) => t.id === op.supersedes)) return { ok: false, error: `supersedes unknown task ${op.supersedes}` };
+      if (op.predicted !== undefined && op.predicted.trim() === "") return { ok: false, error: blankEffect(id, "predicted") };
       s.tasks.push({ id, title: op.title, priority: op.priority, status: "open", opened_session: session, closed_session: null, supersedes: op.supersedes ?? null, note: op.note ?? "", note_by: !op.note ? [] : ctx.uuid === null ? null : [ctx.uuid], closed_rev: null, ...(op.assignee !== undefined ? { assignee: op.assignee } : {}), ...(op.predicted !== undefined ? { predicted: op.predicted } : {}) });
       if (op.note) ctx.noteChanges.push(`${id} note SET: 0 -> ${op.note.length} chars`);
       if (op.predicted !== undefined) ctx.noteChanges.push(`${id} predicted SET: ${op.predicted.length} chars`);
