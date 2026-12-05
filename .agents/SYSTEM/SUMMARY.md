@@ -1,7 +1,7 @@
 # Project Summary
 
 <!-- state:begin -->
-<!-- generated from .agents/state.json rev 661 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 662 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 > **Status:** v0.45.0 — D-145 (Aaron 10-11): SIA loop at normal pace; work the backlog by priority. 10-16 (Aaron, typed): dev resumes on all 4 projects; his focus is Makerspace and the A2A hub. Current thread (planner, s177 11-06): no P0/P1 tasks; T-334's first reading is on or after 2026-11-16, per docs/loops/t334-measure-plan.md.
 
 ## What's working
@@ -179,19 +179,19 @@ THE IRONY IS THE POINT AND IT BELONGS IN THIS GAP: an amendment to the gap about
 
 ## What's next
 
-- [P1] T-360 setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect
 - [P2] T-046 Cursor + Git Bash: PowerShell hook wrapper fail-closes every tool
 - [P2] T-191 Per-seat greeting profiles: ob_start renders what each seat needs, from a data file, and names every section it omits
 - [P2] T-357 Context efficiency per seat: a weekly recorded metric with a change log
 - [P3] T-261 Physically split core and memory into separate packages (after T-154; D-151)
+- [P3] T-292 CI test job failed on a vitest-worker 'Timeout calling onTaskUpdate' after every test passed
 
 ## Decisions
 
+- 2026-12-05 — T-360 registers open-brain as build/build-proxy.js, not build/server.js — Aaron 12-05, AskUserQuestion in Atlas's window: 'build-proxy.js (Recommended)'. Atlas found the desktop's user-scope open-brain runs build/build-proxy.js (T-315 S2, Aaron 10-23), while setup.mjs and README name build/server.js; T-360's s179 ruling (remove and re-add on any path difference) would have replaced the desktop's proxy entry on a setup re-run. Fresh installs now get the proxy (a rebuild reaches running sessions without /mcp reconnect); a desktop re-run plans no call (checked read-only against the real ~/.claude.json, s181). Cursor stays on server.js, out of scope.
 - 2026-12-05 — Aaron typed go for PR #1175 in Atlas's window — Aaron 12-05 typed 'merge #1175' in Atlas's window, the typed go D-168 left owed. #1175 merged pinned at head 3059e2f2 (merge eb77fded) after pr-refresh proved the reviewed patch-id; clark rebuilt; T-334 closed observed.
 - 2026-12-03 — Aaron 12-03 (popup picks in clark's window, relayed by clark, verified by Atlas in clark's transcript): #1175 'Yes, merge' (typed go still owed in Atlas's window); T-356 third-party installs 'No, not now' (label stays fixed, task parked); ops.mjs 'Yes, exclude itself' from local process counts — Verified s179 by grepping the AskUserQuestion answers in the newest C--Users-melve-Worktrees transcripts (relay-check.mjs matches typed text only and found no match for the T-356 and ops.mjs picks; the popup answers are there verbatim, each 'Recommended'). ops.mjs is clark's skill script (~/.claude/skills/clark-ops/scripts/ops.mjs), not in the SIA repo; per Aaron 10-26 ('Clark edits the skills') it goes back to clark, not into an SIA build.
 - 2026-11-30 — Aaron 11-30 (typed, Atlas s179 AskUserQuestion 'End arm, inject all (Recommended)'): end the recall trigger's withheld arm; withhold_fraction 0, every matched lesson is injected (T-334) — Asked after the T-334 second look (docs/loops/t334-reading-2.md, on PR #1175): primary injected 101/180 (56.1%) vs withheld 110/179 (61.5%), -5.3 pts, CI [-14.9, +4.5], 82 sessions, cumulative from 11-02; no detectable difference. Options offered: end the arm (recommended), keep at 0.5 with a third look ~12-28, lower to 0.2. Reason given: halving the interval needs ~4x the data (~3 months), and the measure is command-shape recurrence, not mistake recurrence. Shipped as PR #1175 (config + test only). Also 11-30, same window: 'Open task, N1+N5 (Recommended)' -> T-359.
 - 2026-11-18 — Aaron 11-18 (typed 'yes', Atlas s178): /bootstrap turns the greeting features on by default for new projects (T-353) — Aaron typed 'yes' in Atlas's window to Atlas's question. /bootstrap writes .agents/SYSTEM/greeting.json only when the file is absent (never overwrites), with the flag set the fleet runs (handoff_caps off), and the template's ignore rules get an exception so the file is tracked. The brief is pinned only after Herald's and Beam's first greetings with the full set are read, so a flag that reads badly in a bare project is left out of the default.
-- 2026-11-17 — Aaron 11-17 (AskUserQuestion, Atlas s178): keep the T-331 recall-trigger arm at 0.5 after T-334 reading 1 (no detectable difference, CI [-20.8, +9.1]) — Chosen over two alternatives: ending the arm and always injecting, or ending it and stopping injection. There will be a second look around 2026-11-30, reported as a second look under docs/loops/t334-measure-plan.md, with the same script (docs/loops/t334/t334-read.cjs).
 <!-- state:end -->
 ## Architecture Overview
 

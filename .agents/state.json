@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 661,
+  "revision": 662,
   "project": {
     "name": "self-improving-agent"
   },
@@ -3274,13 +3274,14 @@
       "id": "T-359",
       "title": "ob_state: refuse whitespace-only predicted/observed, and refuse overwriting observed once set (T-358 review N1 + N5)",
       "priority": "P3",
-      "status": "open",
+      "status": "in_progress",
       "opened_session": 179,
       "closed_session": null,
       "supersedes": null,
-      "note": "Aaron 11-30 (typed, Atlas s179 AskUserQuestion 'Open task, N1+N5 (Recommended)'). From the T-358 review (docs/loops/t358-review-brief.md): N1, whitespace-only predicted/observed is accepted, so close_task's 'observed required' rule is met by '  '; N5, update_task can overwrite observed once set. Fix: trim-then-nonempty on both fields in open_task/update_task/close_task; update_task refuses observed when one is already set (a correction goes through reopen_task or an explicit replace flag - decide in the brief). Tests: blank and whitespace refused for each op; second observed refused; first observed accepted. Small; batch with the next SIA build. N2 (no size cap) and N3 (three test gaps) stay review notes.",
+      "note": "Aaron 11-30 (typed, Atlas s179 AskUserQuestion 'Open task, N1+N5 (Recommended)'). From the T-358 review (docs/loops/t358-review-brief.md): N1, whitespace-only predicted/observed is accepted, so close_task's 'observed required' rule is met by '  '; N5, update_task can overwrite observed once set. Fix: trim-then-nonempty on both fields in open_task/update_task/close_task; update_task refuses observed when one is already set (a correction goes through reopen_task or an explicit replace flag - decide in the brief). Tests: blank and whitespace refused for each op; second observed refused; first observed accepted. Small; batch with the next SIA build. N2 (no size cap) and N3 (three test gaps) stay review notes. — s181 12-05: batched into docs/loops/t360-brief.md as its commit 2. Ruling for N5: update_task refuses an observed when one is set; close_task may still record a new one after reopen_task (T-358 E17 pins that), so a correction goes reopen then close. Blank = empty after trim, refused in editEffect and open_task with '<id> <field> is blank; write the effect in words'; a padded value is stored as given.",
       "note_by": [
-        "050755e2-56ab-432d-833f-f7d56e60aeae"
+        "050755e2-56ab-432d-833f-f7d56e60aeae",
+        "51183db4-ea5a-495a-b089-acf0fd9992e7"
       ],
       "closed_rev": null,
       "predicted": "After the build, ob_state refuses predicted/observed values that are empty after trim and refuses a second observed on the same task, and close_task can no longer be satisfied by a whitespace observed."
@@ -3289,16 +3290,17 @@
       "id": "T-360",
       "title": "setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "opened_session": 179,
       "closed_session": null,
       "supersedes": null,
-      "note": "Reported 11-30 by clark from the QA PC Members install (seat grumpy, at 0929087): open-brain never connected; grumpy worked around it with `claude mcp add --scope user open-brain -- node <SIA>/open-brain/build/server.js` (then Connected). Atlas verified s179 on origin/master d34865ed: scripts/setup.mjs:106-139 registerMcpServer writes ONLY path.join(CLAUDE_DIR, '.mcp.json'); Claude Code reads user-scope servers from ~/.claude.json mcpServers (a .mcp.json is read only at a project root). The desktop works only because ~/.claude.json already holds a hand-made open-brain entry, so nothing here showed the defect. README.md:65 gives the same wrong path ('~/.claude/.mcp.json or ~/.claude/settings.json'). RULING (Atlas, planner): register through the CLI, not by writing ~/.claude.json (a running Claude Code rewrites that file, so a direct write races it). Shape for the brief: if `claude` is on PATH, `claude mcp get open-brain` decides: absent -> `claude mcp add --scope user open-brain -- node <serverPath>`; present with a different path -> remove --scope user then add; same path -> SKIP. Also remove a user-scope open-brain-knowledge if present. If `claude` is not on PATH: WARN and print the exact command for the user, do not write a file. Stop writing ~/.claude/.mcp.json; leave an existing one alone. Fix README.md:65. Tests: stub the claude CLI (PATH shim) and assert the argv for absent/different/same/no-CLI; no test may touch the real ~/.claude.json. Check /sync's mcp-command-paths check (open-brain/src/pipelines/sync/checks.ts ~1087) reads user scope from ~/.claude.json and does not expect ~/.claude/.mcp.json. Cursor registration (setup.mjs:215, ~/.cursor/mcp.json) is a separate path and not in scope.",
+      "note": "Reported 11-30 by clark from the QA PC Members install (seat grumpy, at 0929087): open-brain never connected; grumpy worked around it with `claude mcp add --scope user open-brain -- node <SIA>/open-brain/build/server.js` (then Connected). Atlas verified s179 on origin/master d34865ed: scripts/setup.mjs:106-139 registerMcpServer writes ONLY path.join(CLAUDE_DIR, '.mcp.json'); Claude Code reads user-scope servers from ~/.claude.json mcpServers (a .mcp.json is read only at a project root). The desktop works only because ~/.claude.json already holds a hand-made open-brain entry, so nothing here showed the defect. README.md:65 gives the same wrong path ('~/.claude/.mcp.json or ~/.claude/settings.json'). RULING (Atlas, planner): register through the CLI, not by writing ~/.claude.json (a running Claude Code rewrites that file, so a direct write races it). Shape for the brief: if `claude` is on PATH, `claude mcp get open-brain` decides: absent -> `claude mcp add --scope user open-brain -- node <serverPath>`; present with a different path -> remove --scope user then add; same path -> SKIP. Also remove a user-scope open-brain-knowledge if present. If `claude` is not on PATH: WARN and print the exact command for the user, do not write a file. Stop writing ~/.claude/.mcp.json; leave an existing one alone. Fix README.md:65. Tests: stub the claude CLI (PATH shim) and assert the argv for absent/different/same/no-CLI; no test may touch the real ~/.claude.json. Check /sync's mcp-command-paths check (open-brain/src/pipelines/sync/checks.ts ~1087) reads user scope from ~/.claude.json and does not expect ~/.claude/.mcp.json. Cursor registration (setup.mjs:215, ~/.cursor/mcp.json) is a separate path and not in scope. — s181 12-05: ruling amended by D-170 (register build/build-proxy.js). Design in docs/loops/t360-brief.md: setup READS ~/.claude.json (never writes it) and plans the claude CLI calls in a pure claudeMcpPlan (absent: add; same path, slashes/case ignored, Node command: none; else remove+add; open-brain-knowledge removed first); runClaude spawns through cmd.exe on Windows because claude is an npm .cmd shim (Node EINVAL without a shell), observed first-hand: `where claude` = claude + claude.cmd. Observed: `claude mcp get <absent>` exits 1; deciding from ~/.claude.json JSON replaces parsing that text. setup.mjs:118's comment is kept because retirements R-006 pins its hash. T-359 batched into the same brief (two commits). SIM sim-t360 at 2992e8af sent to clark for the QA PC (Windows).",
       "note_by": [
-        "050755e2-56ab-432d-833f-f7d56e60aeae"
+        "050755e2-56ab-432d-833f-f7d56e60aeae",
+        "51183db4-ea5a-495a-b089-acf0fd9992e7"
       ],
       "closed_rev": null,
-      "predicted": "After the fix, a fresh `node scripts/setup.mjs` on a machine with no open-brain entry leaves `claude mcp get open-brain` reporting a user-scope server at <SIA>/open-brain/build/server.js, and a new Claude Code session there lists open-brain as connected without any hand step; a second setup run prints SKIP."
+      "predicted": "On a machine whose ~/.claude.json has no open-brain entry, `node scripts/setup.mjs` registers it at user scope as node <repo>/open-brain/build/build-proxy.js (claude mcp get open-brain: Scope User config, Args .../build-proxy.js) and the next Claude Code session shows open-brain connected; on the desktop, where the entry already points at build-proxy.js, a re-run prints 'already registered' and makes no claude call; setup no longer writes ~/.claude/.mcp.json."
     }
   ],
   "verified": [
@@ -6728,6 +6730,12 @@
       "title": "Aaron typed go for PR #1175 in Atlas's window",
       "date": "2026-12-05",
       "note": "Aaron 12-05 typed 'merge #1175' in Atlas's window, the typed go D-168 left owed. #1175 merged pinned at head 3059e2f2 (merge eb77fded) after pr-refresh proved the reviewed patch-id; clark rebuilt; T-334 closed observed."
+    },
+    {
+      "id": "D-170",
+      "title": "T-360 registers open-brain as build/build-proxy.js, not build/server.js",
+      "date": "2026-12-05",
+      "note": "Aaron 12-05, AskUserQuestion in Atlas's window: 'build-proxy.js (Recommended)'. Atlas found the desktop's user-scope open-brain runs build/build-proxy.js (T-315 S2, Aaron 10-23), while setup.mjs and README name build/server.js; T-360's s179 ruling (remove and re-add on any path difference) would have replaced the desktop's proxy entry on a setup re-run. Fresh installs now get the proxy (a rebuild reaches running sessions without /mcp reconnect); a desktop re-run plans no call (checked read-only against the real ~/.claude.json, s181). Cursor stays on server.js, out of scope."
     }
   ],
   "handoffs": [
@@ -7391,7 +7399,7 @@
       "seat": "planner",
       "checkout": "sia-planner",
       "first_rev": 661,
-      "last_work_rev": 661
+      "last_work_rev": 662
     }
   ]
 }
