@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 660,
+  "revision": 661,
   "project": {
     "name": "self-improving-agent"
   },
@@ -2927,33 +2927,21 @@
       "id": "T-334",
       "title": "Recall trigger per-arm outcomes: do withheld and injected fires differ in what the session does next (T-331's comparison; dashboard counts with Prism)",
       "priority": "P2",
-      "status": "open",
+      "status": "done",
       "opened_session": 175,
-      "closed_session": null,
+      "closed_session": 181,
       "supersedes": null,
-      "note": "s175 11-02. T-331's arm has been ON at 0.5 since 6c98303b (11-02). Arms in trigger_fires: injected = state 'injected'; withheld = state 'silent' AND query has a 'withheld:<ids>' token. Needs: (1) Prism: per-arm counts on the dashboard (clark relays; Aaron asked for it 11-01); (2) an outcome measure, e.g. whether the lesson's failure recurs later in the same session (the same pattern in a later command), per arm. Let data accumulate a week or two before any reading; 299 dominates (about half of injections). — s177 11-05: measure fixed BEFORE reading, in docs/loops/t334-measure-plan.md. Unit is the draw (session, entry) at first exposure, NOT the fire: an injected entry is deduped for the session and a withheld one refires, so 42 vs 184 fires came from 42 vs 58 draws. Outcome: a later match:/error-match: token for that entry in the same session, read identically in both arms; keyed draws only (about 80%). Arm instrument healthy: 100/100 draws reproduce, 0 pairs in both arms. No code change needed. First reading on or after 2026-11-16 with at least 200 keyed draws, else 11-23. Item 1 for Prism: dashboard counts must be per draw, not per fire. The arm comparison has not been computed; what was seen is listed in the plan. — s177 11-06 CORRECTION: 'keyed draws only (about 80%)' above is wrong. Recounted with a self-tested parser: 104 of 107 draws keyed; injected 45 (match 37, path 6, element 2), withheld 62 (match 51, path 10, element 1). The first count's regex lost its backslashes in a Bash heredoc and covered one arm. The read gate is now at least 200 draws in the primary classes (match or error-match; 88 on 11-06). Dashboard: Prism's T-083 takes per-draw counts with the path split and will not show recurrence. — s178 11-17 READING 1 (docs/loops/t334-reading-1.md; script docs/loops/t334/t334-read.cjs, run in gate mode first). 215 primary draws (gate 200), 0 pairs in both arms. Primary, a later match:/error-match: naming the entry: injected 57/106 (53.8%) vs withheld 67/109 (61.5%), diff -7.7 pts, session-cluster 95% CI [-20.8, +9.1] over 52 sessions. No detectable difference at this n. Without 299 the result is identical, because 299 has no primary draws (its injections come through element paths). error-match: had 0 later hits in both arms, too sparse to read. path-match: 11/14 vs 13/15. Per the plan, nothing changes on this result alone. Open: (a) a ruling on the arm (keep running at 0.5 for a second look, or end it); (b) Prism's T-083 per-draw dashboard counts. The seat-skip: tokens (1,353) are not covered by the plan; see the reading's notes. — s178: Aaron kept the arm at 0.5 (decision of 11-17). The second look is due around 2026-11-30, using the same script and labelled a second look. — s179 11-30 SECOND LOOK (docs/loops/t334-reading-2.md, same script, unedited, cumulative 11-02..11-30T04:21Z): 359 primary draws, 0 pairs in both arms. Primary injected 101/180 (56.1%) vs withheld 110/179 (61.5%), -5.3 pts, CI [-14.9, +4.5] over 82 sessions: no detectable difference; same direction as reading 1, interval narrowed from ~30 to ~19 pts. Without 299 identical; error-match 0/0; path-match 19/25 vs 22/27. RULED D-167 (Aaron, typed in Atlas's window): end the arm, inject all. PR #1175 (head a9ed1889, CI test SUCCESS, CLEAN) sets withhold_fraction 0 (config + W3 pin; setup-env keeps the arm-off hook copy) and carries the reading-2 doc. NOT MERGED: Atlas's pr-merge.sh call was refused by this session's permission classifier; the merge is Aaron's. Close after merge, clark's main-tree rebuild and the live check (predicted). — s179 12-03: Aaron picked 'Yes, merge' for #1175 in clark's window (D-168); the merge waits for his typed go in Atlas's window because Atlas's own merge call is refused by its permission settings. #1175 is BEHIND again (head e77deb2b, same patch-id 2453055c as reviewed a9ed1889); run pr-refresh.sh 1175 e77deb2b... before the merge.",
+      "note": "s175 11-02. T-331's arm has been ON at 0.5 since 6c98303b (11-02). Arms in trigger_fires: injected = state 'injected'; withheld = state 'silent' AND query has a 'withheld:<ids>' token. Needs: (1) Prism: per-arm counts on the dashboard (clark relays; Aaron asked for it 11-01); (2) an outcome measure, e.g. whether the lesson's failure recurs later in the same session (the same pattern in a later command), per arm. Let data accumulate a week or two before any reading; 299 dominates (about half of injections). — s177 11-05: measure fixed BEFORE reading, in docs/loops/t334-measure-plan.md. Unit is the draw (session, entry) at first exposure, NOT the fire: an injected entry is deduped for the session and a withheld one refires, so 42 vs 184 fires came from 42 vs 58 draws. Outcome: a later match:/error-match: token for that entry in the same session, read identically in both arms; keyed draws only (about 80%). Arm instrument healthy: 100/100 draws reproduce, 0 pairs in both arms. No code change needed. First reading on or after 2026-11-16 with at least 200 keyed draws, else 11-23. Item 1 for Prism: dashboard counts must be per draw, not per fire. The arm comparison has not been computed; what was seen is listed in the plan. — s177 11-06 CORRECTION: 'keyed draws only (about 80%)' above is wrong. Recounted with a self-tested parser: 104 of 107 draws keyed; injected 45 (match 37, path 6, element 2), withheld 62 (match 51, path 10, element 1). The first count's regex lost its backslashes in a Bash heredoc and covered one arm. The read gate is now at least 200 draws in the primary classes (match or error-match; 88 on 11-06). Dashboard: Prism's T-083 takes per-draw counts with the path split and will not show recurrence. — s178 11-17 READING 1 (docs/loops/t334-reading-1.md; script docs/loops/t334/t334-read.cjs, run in gate mode first). 215 primary draws (gate 200), 0 pairs in both arms. Primary, a later match:/error-match: naming the entry: injected 57/106 (53.8%) vs withheld 67/109 (61.5%), diff -7.7 pts, session-cluster 95% CI [-20.8, +9.1] over 52 sessions. No detectable difference at this n. Without 299 the result is identical, because 299 has no primary draws (its injections come through element paths). error-match: had 0 later hits in both arms, too sparse to read. path-match: 11/14 vs 13/15. Per the plan, nothing changes on this result alone. Open: (a) a ruling on the arm (keep running at 0.5 for a second look, or end it); (b) Prism's T-083 per-draw dashboard counts. The seat-skip: tokens (1,353) are not covered by the plan; see the reading's notes. — s178: Aaron kept the arm at 0.5 (decision of 11-17). The second look is due around 2026-11-30, using the same script and labelled a second look. — s179 11-30 SECOND LOOK (docs/loops/t334-reading-2.md, same script, unedited, cumulative 11-02..11-30T04:21Z): 359 primary draws, 0 pairs in both arms. Primary injected 101/180 (56.1%) vs withheld 110/179 (61.5%), -5.3 pts, CI [-14.9, +4.5] over 82 sessions: no detectable difference; same direction as reading 1, interval narrowed from ~30 to ~19 pts. Without 299 identical; error-match 0/0; path-match 19/25 vs 22/27. RULED D-167 (Aaron, typed in Atlas's window): end the arm, inject all. PR #1175 (head a9ed1889, CI test SUCCESS, CLEAN) sets withhold_fraction 0 (config + W3 pin; setup-env keeps the arm-off hook copy) and carries the reading-2 doc. NOT MERGED: Atlas's pr-merge.sh call was refused by this session's permission classifier; the merge is Aaron's. Close after merge, clark's main-tree rebuild and the live check (predicted). — s179 12-03: Aaron picked 'Yes, merge' for #1175 in clark's window (D-168); the merge waits for his typed go in Atlas's window because Atlas's own merge call is refused by its permission settings. #1175 is BEHIND again (head e77deb2b, same patch-id 2453055c as reviewed a9ed1889); run pr-refresh.sh 1175 e77deb2b... before the merge. — s181 12-05: Aaron typed 'merge #1175' in Atlas's window. pr-refresh moved e77deb2b to 3059e2f2 (patch-id 2453055c = reviewed; master brought in only SUMMARY.md), CI test SUCCESS, pr-merge pinned: merge eb77fded. clark REBUILT the main tree at eb77fded (build-info written 07:37:26.5Z; old build at _archive/sia-ob-build-52b33e7d-202612050137).",
       "note_by": [
         "0147d7e6-acbf-49eb-bd66-534461b3098f",
         "6f5b8a9d-429d-4c93-99a4-996634877932",
         "a7111bb2-0767-43ec-bd4e-a5192a3f957f",
-        "050755e2-56ab-432d-833f-f7d56e60aeae"
+        "050755e2-56ab-432d-833f-f7d56e60aeae",
+        "51183db4-ea5a-495a-b089-acf0fd9992e7"
       ],
-      "closed_rev": null,
-      "predicted": "After #1175 merges and the main tree is rebuilt, trigger_fires rows created after the rebuild carry no withheld: token, and every would-be injection on a match is state 'injected'."
-    },
-    {
-      "id": "T-335",
-      "title": "A fresh /start reads like faults: empty legacy handoff, READS OWED AGENT.md, seat = folder name (T-241 report N4)",
-      "priority": "P2",
-      "status": "done",
-      "opened_session": 177,
-      "closed_session": 177,
-      "supersedes": null,
-      "note": "s177 11-04, split from T-241. docs/loops/t241-frogger-rerun-report.md N4. Three renderers, deferred from T-325 as a design question. Needs a one-page design before any build. — s177 11-05 DUPLICATE, opened in error: T-241's N4 already shipped as T-329 (4c439e84, 10-28). The planner read T-241's note and T-325's 'N4 DEFERRED' without searching for a later task. Nothing owed.",
-      "note_by": [
-        "6f5b8a9d-429d-4c93-99a4-996634877932"
-      ],
-      "closed_rev": 619
+      "closed_rev": 661,
+      "predicted": "After #1175 merges and the main tree is rebuilt, trigger_fires rows created after the rebuild carry no withheld: token, and every would-be injection on a match is state 'injected'.",
+      "observed": "Live check after the rebuild: the shipped build/trigger/policies/recall-trigger.json has withhold_fraction 0. trigger_fires after 07:37:26.6Z: 8 fires (ids 93292..93299, to 07:52:05Z, 2 sessions), all state 'injected', 0 with a withheld: token. Last withheld fire was 93291 at 07:37:03Z, before the build finished. Before the rebuild 5 of the last 11 fires were withheld; 8 of 8 injected by chance under the 0.5 arm is about 0.4%. n is small (8) but the policy file is the structural proof."
     },
     {
       "id": "T-336",
@@ -6734,6 +6722,12 @@
       "title": "Aaron 12-03 (popup picks in clark's window, relayed by clark, verified by Atlas in clark's transcript): #1175 'Yes, merge' (typed go still owed in Atlas's window); T-356 third-party installs 'No, not now' (label stays fixed, task parked); ops.mjs 'Yes, exclude itself' from local process counts",
       "date": "2026-12-03",
       "note": "Verified s179 by grepping the AskUserQuestion answers in the newest C--Users-melve-Worktrees transcripts (relay-check.mjs matches typed text only and found no match for the T-356 and ops.mjs picks; the popup answers are there verbatim, each 'Recommended'). ops.mjs is clark's skill script (~/.claude/skills/clark-ops/scripts/ops.mjs), not in the SIA repo; per Aaron 10-26 ('Clark edits the skills') it goes back to clark, not into an SIA build."
+    },
+    {
+      "id": "D-169",
+      "title": "Aaron typed go for PR #1175 in Atlas's window",
+      "date": "2026-12-05",
+      "note": "Aaron 12-05 typed 'merge #1175' in Atlas's window, the typed go D-168 left owed. #1175 merged pinned at head 3059e2f2 (merge eb77fded) after pr-refresh proved the reviewed patch-id; clark rebuilt; T-334 closed observed."
     }
   ],
   "handoffs": [
@@ -6809,52 +6803,6 @@
       "session_uuid": "734793c2-bd4c-48e0-98e9-f9ca5f478ab9",
       "checkout": "sia-builder",
       "first_rev": 263
-    },
-    {
-      "seat": "planner",
-      "pick_up": "Session 168 (Atlas) ROLLED 2026-10-13 ~11:00 CDT on Aaron's 'ready to roll?'. The max-parallel day (Aaron 08:53 CDT via clark: as much in parallel as possible until the 00:00 weekly reset) is still running: clark launches my briefs from ~/Worktrees/launch-queue.md as desktop slots free (6-core limit; laptop shared with Relay) and pings the planner on each READY. MERGED today: overnight #633 (T-262 fix 2), #634 (T-258), #635 (T-263), #638 (T-184); #648 (T-264 D-148 result, docs); #653 (T-168, merged 5a858fd9, main checkout rebuilt). ACCEPTED, waiting on Aaron's word: #656 (T-267, transcript folder rule + shell-free git) and #657 (T-167, PROBLEM line). RUNNING: T-182 (desktop). QUEUED at clark in order: T-265, T-268, T-249, T-022, T-251, T-172, T-243, T-159. ON EACH READY: read the reply (%TEMP%\\T-<n>-reply.md or t<n>-reply.md; restart waiters with bash $S/reply-wait.sh t<n>-reply.md), read the src diff (gh pr diff N), check scope against the brief's name-only list and CI, then send clark 'ACCEPT T-<n>, PR #N at <sha40>' with the evidence; clark puts 'merge SIA #N' on Aaron's list. ON AARON'S MERGE WORD (verify it in clark's transcript be596ecd: typed, and the PR on the list he answered): bash $S/pr-refresh.sh N <reviewed-sha>, send clark 'REFRESHED #N <head40> patch-id ok', clark merges pinned and rebuilds, then the planner runs the live check and records it. LIVE CHECKS OWED: T-167 (after #657 merge + rebuild + /mcp reconnect: ob_start shows the PROBLEM line); T-267 (after #656: on the QA PC, open-brain skills-audit --seat <seat> <checkout> lists rows instead of throwing); T-168 lease check on the QA PC from one CC seat and one Cursor seat AFTER T-268 merges (a CC seat's Bash tool is refused until then); T-249 live fold needs Aaron's word after merge. NEXT briefs: T-161 on master after #657 merges (same briefing lines); T-266 needs a design; T-206 needs a rescope (P3).",
-      "watch_out": [
-        "Claude Code's Bash tool on Windows is Git Bash: a Win32 parent-chain walk from its children breaks at bash.exe (the MSYS launcher has exited). Run process-ancestry checks from the PowerShell tool, or use the session proof via CLAUDE_CODE_SESSION_ID (T-268). Never CLAUDE_PID (inherited in nested sessions).",
-        "A launch line sent is not a launch: record a task in_progress only after clark says LAUNCHED (rev 421 had to be corrected).",
-        "Docs and records PRs serialize on master's strict up-to-date rule: each merge sends the others BEHIND and a records PR re-runs the full suite (~4 min) after every update. Keep one background update-branch loop per open PR, or batch.",
-        "The repo is PUBLIC (D-090): measurement runs commit aggregates only; transcript text, command text, paths and session ids stay in the desktop %TEMP%.",
-        "Under 5-6 concurrent runs the desktop's local wide runs hit rows with their own hard caps (greeting-size T183-3 at 30 s, t048-r1b hook 10 s, vitest onTaskUpdate RPC timeouts): check the row alone and CI before calling it a regression.",
-        "T-161 and T-167 edit the same briefing.ts/start-report.ts lines: brief T-161 only after #657 merges.",
-        "Verify every relayed merge word in clark's transcript (typed user record, not a tool result; and the PR was on the list Aaron answered: approval is a snapshot).",
-        "ob_state refuses update_task on a done task: put post-close evidence in the handoff or a new task."
-      ],
-      "open_questions": [],
-      "session": 168,
-      "loop_state": {
-        "open_prs": [
-          {
-            "ref": "#656",
-            "qa_status": "accepted",
-            "note": "T-267 at 2cbcfda3; needs Aaron's word"
-          },
-          {
-            "ref": "#657",
-            "qa_status": "accepted",
-            "note": "T-167 at c57419dd; needs Aaron's word"
-          }
-        ],
-        "frozen_sha": null,
-        "questions_for_aaron": [
-          "merge SIA #656 (T-267)",
-          "merge SIA #657 (T-167)",
-          "T-194: (a), (b) or (c); planner recommends (c) now, (b) later",
-          "T-249 after merge: the live fold relocate --worktrees --apply on his knowledge DB (backup first; Relay's and Maker's worktree keys fold too)"
-        ],
-        "rulings": [
-          "D-153: no veto on the D-152 inferences",
-          "2026-10-13 11:49Z: Aaron 'Merge all' (clark's window) covering #633 #634 #635 #638",
-          "2026-10-13 13:53Z: Aaron (clark's window): 'do as much work in parallel as possible' until the 00:00 reset",
-          "2026-10-13 15:20Z: Aaron 'merge all' (clark's window) covering SIA #653 (T-168)"
-        ]
-      },
-      "session_uuid": "f21ca920-a048-4990-935f-42f102efc85f",
-      "checkout": "sia-planner",
-      "first_rev": 392
     },
     {
       "seat": "planner",
@@ -7352,14 +7300,6 @@
       "first_rev": 263
     },
     {
-      "n": 168,
-      "date": "2026-10-13",
-      "uuid": "f21ca920-a048-4990-935f-42f102efc85f",
-      "seat": "planner",
-      "checkout": "sia-planner",
-      "first_rev": 392
-    },
-    {
       "n": 169,
       "date": "2026-10-13",
       "uuid": "fada3e0e-78ee-4afc-a280-d0cc17b55f57",
@@ -7443,6 +7383,15 @@
       "checkout": "sia-planner",
       "first_rev": 658,
       "last_work_rev": 660
+    },
+    {
+      "n": 181,
+      "date": "2026-12-05",
+      "uuid": "51183db4-ea5a-495a-b089-acf0fd9992e7",
+      "seat": "planner",
+      "checkout": "sia-planner",
+      "first_rev": 661,
+      "last_work_rev": 661
     }
   ]
 }
