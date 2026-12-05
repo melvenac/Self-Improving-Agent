@@ -13,7 +13,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { execSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { withSessionHooks, withCursorMcp, withCursorSessionHook, withCursorRecallHook, repoRootFrom, copyCursorSlashCommands, commitHooksPlan, COMMIT_HOOKS_PATH } from './setup-hooks.mjs';
+import { withSessionHooks, withCursorMcp, withCursorSessionHook, withCursorRecallHook, repoRootFrom, copyCursorSlashCommands, commitHooksPlan, COMMIT_HOOKS_PATH, readUserMcpServers, claudeMcpPlan, claudeCommandLine, runClaude } from './setup-hooks.mjs';
 
 const HOME = os.homedir();
 const CLAUDE_DIR = path.join(HOME, '.claude');
@@ -104,39 +104,37 @@ function buildOpenBrain() {
 }
 
 function registerMcpServer() {
-  const mcpJsonPath = path.join(CLAUDE_DIR, '.mcp.json');
-  let config = {};
-
-  if (fs.existsSync(mcpJsonPath)) {
-    config = JSON.parse(fs.readFileSync(mcpJsonPath, 'utf-8'));
+  // T-360: Claude Code reads user-scope MCP servers from ~/.claude.json. It never reads ~/.claude/.mcp.json, the file
+  // setup used to write, so on a fresh install open-brain never connected. Read ~/.claude.json; register with the CLI.
+  const proxyPath = path.join(OPEN_BRAIN_DIR, 'build', 'build-proxy.js');
+  const byHand = (calls) => calls.map(claudeCommandLine).join(' && ');
+  const r = readUserMcpServers(path.join(HOME, '.claude.json'));
+  if (!r.ok) {
+    log(FAIL, `open-brain MCP not registered: ${r.error}. Fix that file, then run: ${byHand(claudeMcpPlan({}, proxyPath).calls)}`);
+    hadFailure = true;
+    return;
   }
-
-  if (!config.mcpServers) config.mcpServers = {};
-
-  const serverPath = path.join(OPEN_BRAIN_DIR, 'build', 'server.js');
 
   // Remove stale knowledge-mcp entry if present
-  if (config.mcpServers['open-brain-knowledge']) {
-    delete config.mcpServers['open-brain-knowledge'];
-    log(OK, 'Removed stale open-brain-knowledge MCP entry');
+  const plan = claudeMcpPlan(r.servers, proxyPath);
+  if (plan.calls.length === 0) {
+    log(SKIP, `${plan.notes.join('; ')} \u2014 skipped`);
+    return;
   }
-
-  if (config.mcpServers['open-brain']) {
-    // Check if path is current
-    const existing = config.mcpServers['open-brain'];
-    if (existing.args?.[0] === serverPath) {
-      log(SKIP, 'MCP server already registered in .mcp.json \u2014 skipped');
+  if (!runClaude(['--version']).ok) {
+    log(FAIL, `claude CLI not found on PATH, so open-brain is NOT registered. Run: ${byHand(plan.calls)}`);
+    hadFailure = true;
+    return;
+  }
+  for (const call of plan.calls) {
+    const res = runClaude(call);
+    if (!res.ok) {
+      log(FAIL, `${claudeCommandLine(call)} failed (exit ${res.status}): ${res.out.split('\n')[0]}. Run the rest by hand: ${byHand(plan.calls.slice(plan.calls.indexOf(call)))}`);
+      hadFailure = true;
       return;
     }
   }
-
-  config.mcpServers['open-brain'] = {
-    command: 'node',
-    args: [serverPath]
-  };
-
-  fs.writeFileSync(mcpJsonPath, JSON.stringify(config, null, 2) + '\n');
-  log(OK, 'MCP server registered in .mcp.json');
+  for (const n of plan.notes) log(OK, n);
 }
 
 function registerHooks() {
