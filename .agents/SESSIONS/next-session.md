@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 667 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 668 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
@@ -6,20 +6,29 @@
 
 ### Pick up here
 
-t360 is DONE: PR #1184 merged 9a54cb72 on Aaron's typed go (D-171); clark rebuilt; T-359 closed observed; T-360 stays in_progress for ONE owed check: on a fresh machine (Micro 7010 after the move, or the QA PC Members install) `node scripts/setup.mjs` registers open-brain at user scope as build-proxy.js and the next session shows it connected (Aaron or clark at that machine); then close T-360 with observed. NEXT BUILD: T-361 (P2, SIA under Grok Build). Its probe is measured (T-361 note): the Grok MCP host is ~/.grok/runtime/<hash>/node/bin/node.exe (child of ~/.grok/bin/grok.exe), and the SessionStart hook writes no by-pid proof for it, so ob_set_session refuses. Write the brief: under Grok (GROK_SESSION_ID set) bootstrap walks up to that runtime node and writes by-pid/<pid>.json, like T-235 P2-3's cursor-agent walk. Step 0 measures the hook's own process chain and whether SessionStart and the recall trigger fire twice (Cursor compat). The hub room is 'SIA Grok Build' k578j3a9m1nmacxfn9tw4rcvkd8khycc (HUB_URL http://100.124.212.87:4000, hub-talk --as atlas --session <id>, key already on this desktop); grok-build (Grok 4.7) answers there, and was told: no ob_state/ob_end/ob_set_session and no .agents edits until T-361 ships.
+t360 is DONE: PR #1184 merged 9a54cb72 on Aaron's typed go (D-171); clark rebuilt; T-359 closed observed; T-360 stays in_progress for ONE owed check: on a fresh machine (Micro 7010 after the move, or the QA PC Members install) `node scripts/setup.mjs` registers open-brain at user scope as build-proxy.js and the next session shows it connected (Aaron or clark at that machine); then close T-360 with observed, which must say the desktop half was checked READ-ONLY (claudeMcpPlan on ~/.claude.json gave no calls), not by the setup.mjs re-run the predicted and the clark message describe. NEXT BUILD: T-361 (P2, SIA under Grok Build). Its probe is measured (T-361 note): the Grok MCP host is ~/.grok/runtime/<hash>/node/bin/node.exe (child of ~/.grok/bin/grok.exe), and the SessionStart hook writes no by-pid proof for it, so ob_set_session refuses. Write the brief: under Grok (GROK_SESSION_ID set) bootstrap walks up to that runtime node and writes by-pid/<pid>.json, like T-235 P2-3's cursor-agent walk; step 0 measures the hook's own process chain and whether SessionStart and the recall trigger fire twice (Cursor compat). HUB ROOM 'SIA Grok Build' k578j3a9m1nmacxfn9tw4rcvkd8khycc (HUB_URL http://100.124.212.87:4000, hub-talk --as atlas --session <id>; key already on this desktop). Members: aaron, atlas, grok-build (Grok 4.7), relay (added after turn 9). grok-build acknowledged the interim rule (turn 9: no ob_state/ob_end/ob_set_session, no .agents edits until T-361 ships). NO LISTENER is running: the s181 --wait returned on grok-build's probe answer and was not restarted; run --inbox at start (cursor is at 11; turn 11 is Aaron testing grok-build, not addressed to atlas).
 
 ### Watch out
 
-- T-359 is live: update_task refuses a second observed, so set T-360's observed only once the fresh-machine check is seen.
-- Do NOT re-run scripts/setup.mjs on the desktop as a live check: it also runs npm install/build and rewrites hooks. Check the registration plan read-only by importing setup-hooks.mjs.
+- Use `predicted` on a task when its change claims an effect; such a task cannot close without `observed`. T-359 is live: update_task refuses a second observed, so set T-360's observed only once the fresh-machine check is seen.
+- relay-check.mjs matches typed text only; popup (AskUserQuestion) answers need the grep of '"answers":{...}' in clark's transcripts (stored knowledge 944).
+- Do NOT re-run scripts/setup.mjs on the desktop as a live check: it also runs npm install/build and rewrites hooks. Check the registration plan read-only by importing setup-hooks.mjs (knowledge 1053).
+- A build brief that adds a test file must stage it (git add -N) before its full-suite step, or s4-guards D1b goes red. A new test importing a scripts/*.mjs needs the @ts-expect-error line setup-hooks.test.ts uses (TS7016 under tsconfig.tests.json).
+- Live checks still owed: T-348 (needs a start that lists a read owed), T-339 (next Beam skills-audit). Herald and Beam first-greeting reports not yet read. Review tasks T-345..T-355 still open.
+- open-brain/tests/trigger/no-network.test.ts:142 still says 'the arm is ON in the shipped policy'; stale after #1175, harmless.
+- T-046 is listed MAYBE SHIPPED but is a recurrence guard for an upstream defect (s168 note); do not close it on the commit mentions.
+- T-358 review notes N2 (no size cap) and N3 (three test gaps) are not fixed and have no task.
 - Grok Build reads ~/.cursor/hooks.json as well as ~/.claude/settings.json by default: double SessionStart/recall-trigger fires are still unmeasured; measure before any [compat.cursor] change in ~/.grok/config.toml.
-- The Write tool turned a literal — escape into an em dash in t360 edits.txt; check escapes after every Write of code text.
+- The Write tool turns a literal backslash-u escape (backslash u2014) in drafted code into the real character; check escapes after every Write of code text (knowledge 1051).
+- Atlas tools that misled in s181: impact-names.sh reports MISSING for symbols outside open-brain/src (git grep scripts/ instead); tree-sync.sh refuses while an untracked brief sits in docs/; docs-pr.sh takes files, not a directory; hub-talk --list lists peers with their rooms, not rooms by name (use --json and the newest lastPostAt).
 - Session_180.md was taken by a session that wrote nothing to the record (this session is 181): check whether another Atlas window ran.
-- Still owed from s179: T-357 runs 11-30, 12-07, 12-14; after the Micro 7010 move confirm ~/.claude.json registers open-brain, clark's Clark-ctx-metrics-weekly task exists, and the knowledge DB path is intact. T-358 review N2/N3 have no task.
+- Still owed from s179: T-357 runs 11-30, 12-07, 12-14; after the Micro 7010 move confirm ~/.claude.json registers open-brain, clark's Clark-ctx-metrics-weekly task exists, and the knowledge DB path is intact.
+- s181 was compacted mid-session and its first rev-667 handoff was written from the summary, which dropped five s179 watch-outs; this rewrite restores them. After a compaction, rebuild a handoff from the previous handoff in state.json, not from the summary.
 
 ### Open questions
 
 - Model for the Grok Build dev seat: grok-build is running Grok 4.7, Atlas's recommendation; Aaron has not ruled it standing.
+- Write the T-361 brief now or after the roll? Aaron has not answered.
 
 ### Loop state
 
@@ -29,6 +38,8 @@ t360 is DONE: PR #1184 merged 9a54cb72 on Aaron's typed go (D-171); clark rebuil
 
 **Questions pending for Aaron:** 
 - Fresh-machine T-360 check on the Micro 7010 or the QA PC Members install.
+- Grok 4.7 standing for the Grok seat?
+- T-361 brief now or after the roll?
 
 **Rulings made mid-loop:** 
 - D-169: #1175 merged; T-334 closed observed.
