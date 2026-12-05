@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 662 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 664 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Current Focus
 
@@ -12,4 +12,4 @@ D-145 (Aaron 10-11): SIA loop at normal pace; work the backlog by priority. 10-1
 - [ ] **T-046** [P2] Cursor + Git Bash: PowerShell hook wrapper fail-closes every tool
 - [ ] **T-191** [P2] Per-seat greeting profiles: ob_start renders what each seat needs, from a data file, and names every section it omits
 - [ ] **T-357** [P2] Context efficiency per seat: a weekly recorded metric with a change log
-- [ ] **T-261** [P3] Physically split core and memory into separate packages (after T-154; D-151)
+- [ ] **T-361** [P2] SIA under Grok Build: session proof for the grok host, no double hooks from Cursor compat, context-mode re-test
