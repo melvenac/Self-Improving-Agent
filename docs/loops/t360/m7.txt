@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+  return { ok: r.status === 0, status: r.status,
+===
+  return { ok: true, status: r.status,
+>>>

@@ -1,0 +1,6 @@
+@@@ scripts/setup.mjs
+<<<
+readUserMcpServers(path.join(HOME, '.claude.json'))
+===
+readUserMcpServers(path.join(CLAUDE_DIR, '.mcp.json'))
+>>>

@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+    return { ok: true, servers: inner && typeof inner === 'object' ? inner : {} };
+===
+    return { ok: true, servers: cfg };
+>>>

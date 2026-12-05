@@ -1,0 +1,6 @@
+@@@ open-brain/src/shared/state-writer.ts
+<<<
+  if (!closing && op.observed !== undefined && t.observed !== undefined) {
+===
+  if (op.observed !== undefined && t.observed !== undefined) {
+>>>

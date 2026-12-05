@@ -1,0 +1,6 @@
+@@@ open-brain/src/shared/state-writer.ts
+<<<
+  if (op.predicted !== undefined && op.predicted.trim() === "") return blankEffect(t.id, "predicted");
+===
+
+>>>
