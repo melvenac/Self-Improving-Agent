@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 658 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 660 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
@@ -6,38 +6,38 @@
 
 ### Pick up here
 
-PR #1175 (T-334: withhold_fraction 0.5 -> 0, D-167, plus docs/loops/t334-reading-2.md) is green and CLEAN at head a9ed1889 but NOT MERGED: Atlas's pinned merge was refused by its session's permission classifier, so the merge is Aaron's. After merge: clark's main-tree rebuild, then the T-334 live check (no withheld: tokens in trigger_fires after the rebuild) and close T-334 with observed. T-357: run 1 of 4 verified (week 11-16, 8 rows); next scheduled runs 11-30, 12-07, 12-14. T-336's last owed item seen s179: Clark's greeting-metrics rows since a97e120 (11-10, 11-17, 11-27) have missing_pointers [] (PASS; T-336 is done so the note could not take it). New T-359 (N1+N5) is small and batches with the next SIA build. Then the backlog by priority.
+Desktop is moving to the Micro 7010 (clark 12-03); /end before the move. FIRST: PR #1175 (T-334 arm off, D-167) - Aaron picked 'Yes, merge' (D-168) but his TYPED go in Atlas's window is still owed, and Atlas's merge call is refused by its permission settings. #1175 is BEHIND at e77deb2b (patch-id 2453055c = reviewed a9ed1889): run pr-refresh.sh 1175 e77deb2b2f9632fb47a9f6f2b42a94d2f5dbb8b3, then merge pinned; then clark's main-tree rebuild and the T-334 live check (no withheld: tokens in trigger_fires after the rebuild), close T-334 with observed. NEXT BUILD: T-360 (P1, setup.mjs registers open-brain in ~/.claude/.mcp.json; ruling in its note) needs a brief; batch T-359 (P3, N1+N5) into it if small. T-357: run 1 of 4 verified (week 11-16); runs 11-30, 12-07, 12-14 still to read - after the move, check the scheduled task survived on the new desktop.
 
 ### Watch out
 
 - Use `predicted` on a task when its change claims an effect; such a task cannot close without `observed`. Seats swap to a new build on their next open-brain call (build-proxy, T-315), so no manual reconnect is needed after clark's REBUILT.
+- relay-check.mjs matches typed text only; popup (AskUserQuestion) answers need the grep of '"answers":{...}' in clark's transcripts (stored knowledge 944).
+- After the Micro 7010 move: confirm ~/.claude.json still registers open-brain (T-360 means setup.mjs would NOT restore it), clark's Clark-ctx-metrics-weekly scheduled task exists, and the knowledge DB path is intact before reading any T-334/T-357 data.
 - T-358 review notes N2 (no size cap) and N3 (three test gaps) are not fixed and have no task; N1 and N5 are T-359.
 - A build brief that adds a test file must stage it (git add -N) before its full-suite step, or s4-guards D1b goes red.
 - Live checks still owed: T-348 (needs a start that lists a read owed), T-339 (next Beam skills-audit). Herald and Beam first-greeting reports not yet read. Review tasks open: T-345 to T-347, T-349 to T-351, T-354, T-355.
-- open-brain/tests/trigger/no-network.test.ts:142 still says 'the arm is ON in the shipped policy'; stale comment after #1175, harmless (the row sets 0 itself).
+- open-brain/tests/trigger/no-network.test.ts:142 still says 'the arm is ON in the shipped policy'; stale after #1175, harmless.
 - T-046 is listed MAYBE SHIPPED but is a recurrence guard for an upstream defect (s168 note); do not close it on the commit mentions.
-- Later candidates from arXiv 2611.18856, named in T-358's note and not started: provenance on rules and hooks, a 'does it still fire' pass at a model change, grouping attempts under a recurring problem.
 
 ### Open questions
 
-- Merge PR #1175 (T-334 arm off, config + test, CI green at a9ed1889)? Atlas's merge was refused by its permission settings.
-- T-356: are third-party installs in scope, so the 'WAITING ON AARON' label should become configurable?
-- Asked in clark's window: should ops.mjs exclude its own process from local process counts?
+- Merge PR #1175 at its refreshed head? Aaron picked 'Yes, merge' in clark's window; his typed go in Atlas's window is owed.
 
 ### Loop state
 
 **Open PRs:** 
-- #1175 — QA: not_required — T-334 end withheld arm, D-167; config+tests only (D-135); CI test SUCCESS, CLEAN at a9ed1889; awaiting merge
+- #1175 — QA: not_required — T-334 end withheld arm, D-167; config+tests only (D-135); CI green at e77deb2b, BEHIND; Aaron picked merge (D-168), typed go owed
 
 **SHA frozen for QA:** _None._
 
 **Questions pending for Aaron:** 
-- Merge PR #1175?
-- T-356: third-party installs in scope?
+- Typed go for PR #1175 in Atlas's window.
 
 **Rulings made mid-loop:** 
-- D-167: end the T-334 withheld arm (withhold_fraction 0).
-- T-359 opened for T-358 review N1+N5 on Aaron's word.
+- D-167: end the T-334 withheld arm.
+- T-359 opened (N1+N5).
+- T-360 opened P1: setup.mjs MCP registration.
+- D-168: T-356 parked; ops.mjs self-exclusion goes to clark (clark-ops skill).
 
 ## developer [sia-builder] _(written session 156)_
 
@@ -113,4 +113,4 @@ _10 older handoff(s), superseded within their seat and checkout, are in state.js
 
 ## Last session
 
-Session 179 — 2026-11-29 — planner [sia-planner] — `050755e2-56ab-432d-833f-f7d56e60aeae` (14 writing session(s) in the record)
+Session 179 — 2026-12-03 — planner [sia-planner] — `050755e2-56ab-432d-833f-f7d56e60aeae` (14 writing session(s) in the record)
