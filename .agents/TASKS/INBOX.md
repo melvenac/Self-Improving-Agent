@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 661 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 662 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Inbox
 
@@ -8,7 +8,7 @@ Titles only. Full rationale for a task is its `note` in `.agents/state.json` und
 
 ## P1
 
-- [ ] **T-360** setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect
+- [~] **T-360** setup.mjs registers open-brain in ~/.claude/.mcp.json, which Claude Code never reads for user scope: every fresh install's open-brain fails to connect
 
 ## P2
 
@@ -31,7 +31,7 @@ Titles only. Full rationale for a task is its `note` in `.agents/state.json` und
 - [ ] **T-351** A review REJECT for a surviving mutant costs a full build and review round even when the source is right: let a tests-only delta land on the reviewed branch
 - [ ] **T-354** briefing_focus prints 'no seat map ... seat is unknown' on every start in a project with no hub-partner-seats.json
 - [ ] **T-355** handoff_by_checkout: a fresh record's first greeting loses 'Your handoff: none yet (fresh record)' and shows a legacy, unattributed handoff
-- [ ] **T-359** ob_state: refuse whitespace-only predicted/observed, and refuse overwriting observed once set (T-358 review N1 + N5)
+- [~] **T-359** ob_state: refuse whitespace-only predicted/observed, and refuse overwriting observed once set (T-358 review N1 + N5)
 
 ## Done (last 3 sessions)
 
