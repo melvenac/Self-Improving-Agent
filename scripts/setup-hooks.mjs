@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 /** T-284: the tracked directory (by name) git's core.hooksPath points at; setup writes its ABSOLUTE path (T-284b). */
 export const COMMIT_HOOKS_PATH = '.githooks';
@@ -231,4 +232,82 @@ export function copyCursorSlashCommands(repoRoot, cursorDir) {
     copied += 1;
   }
   return { copied, missingTemplate: false, movedAside };
+}
+
+/** T-360: Claude Code's user-scope server name for open-brain, and the retired name setup removes. */
+export const CLAUDE_MCP_NAME = 'open-brain';
+export const CLAUDE_MCP_STALE = 'open-brain-knowledge';
+
+/**
+ * T-360: the user-scope MCP servers Claude Code has registered, read from `~/.claude.json` (`mcpServers`, the file
+ * /sync's mcp-command-paths check reads). READ ONLY: a running Claude Code rewrites that file, so setup never writes
+ * it, and registers through the `claude` CLI instead (`claudeMcpPlan`, `runClaude`). An absent file is no servers.
+ * @returns {{ ok: true, servers: object } | { ok: false, error: string }}
+ */
+export function readUserMcpServers(claudeJsonPath) {
+  if (!fs.existsSync(claudeJsonPath)) return { ok: true, servers: {} };
+  try {
+    const cfg = JSON.parse(fs.readFileSync(claudeJsonPath, 'utf8'));
+    const inner = cfg && typeof cfg === 'object' ? cfg.mcpServers : undefined;
+    return { ok: true, servers: inner && typeof inner === 'object' ? inner : {} };
+  } catch (err) {
+    return { ok: false, error: `${claudeJsonPath} is not valid JSON (${String(err.message).split('\n')[0]})` };
+  }
+}
+
+/** T-360: a `command` that runs Node: bare `node`, or an absolute path ending in node / node.exe (kept, not rewritten). */
+const isNodeCommand = (c) => /(^|[\\/])node(\.exe)?$/i.test(String(c ?? ''));
+
+/**
+ * T-360: the `claude` CLI calls that leave open-brain registered at user scope as `node <proxyPath>`
+ * (build/build-proxy.js, T-315 S2: a rebuild reaches a running session with no /mcp reconnect). Pure.
+ * - the retired open-brain-knowledge entry, when present, is removed first;
+ * - open-brain absent: add;
+ * - open-brain present, a Node command and exactly one arg equal to proxyPath (slashes and case ignored): no call;
+ * - open-brain present with anything else (the old build/server.js, another checkout, another command): remove, add.
+ * @returns {{ calls: string[][], notes: string[] }}
+ */
+export function claudeMcpPlan(servers, proxyPath) {
+  const s = servers ?? {};
+  const calls = [];
+  const notes = [];
+  if (s[CLAUDE_MCP_STALE]) {
+    calls.push(['mcp', 'remove', CLAUDE_MCP_STALE, '--scope', 'user']);
+    notes.push(`Removed stale ${CLAUDE_MCP_STALE} MCP entry (user scope)`);
+  }
+  const add = ['mcp', 'add', '--scope', 'user', CLAUDE_MCP_NAME, '--', 'node', proxyPath];
+  const existing = s[CLAUDE_MCP_NAME];
+  if (!existing) {
+    calls.push(add);
+    notes.push(`open-brain registered at user scope (node ${fwd(proxyPath)})`);
+    return { calls, notes };
+  }
+  const args = Array.isArray(existing.args) ? existing.args : [];
+  if (isNodeCommand(existing.command) && args.length === 1 && norm(args[0]) === norm(proxyPath)) {
+    notes.push('open-brain already registered at user scope');
+    return { calls, notes };
+  }
+  calls.push(['mcp', 'remove', CLAUDE_MCP_NAME, '--scope', 'user'], add);
+  notes.push(`open-brain re-registered at user scope: ${[existing.command, ...args].map(fwd).join(' ')} -> node ${fwd(proxyPath)}`);
+  return { calls, notes };
+}
+
+/** T-360: one argument quoted for cmd.exe when it holds a space or a cmd metacharacter. */
+const winArg = (a) => (/[\s&|<>^()]/.test(a) ? `"${a}"` : a);
+
+/** T-360: a `claude` call as a person would type it, for the messages that ask them to run it by hand. */
+export const claudeCommandLine = (argv) => ['claude', ...argv].map(winArg).join(' ');
+
+/**
+ * T-360: run `claude <argv>`. On Windows `claude` is an npm `.cmd` shim, which Node spawns only through a shell
+ * (EINVAL since Node 20.12), so the line is quoted for cmd.exe there; elsewhere it runs with no shell. `env` lets a
+ * test put a stub `claude` first on PATH.
+ * @returns {{ ok: boolean, status: number | null, out: string }}
+ */
+export function runClaude(argv, env = process.env) {
+  const r = process.platform === 'win32'
+    ? spawnSync(claudeCommandLine(argv), { shell: true, env, encoding: 'utf8' })
+    : spawnSync('claude', argv, { env, encoding: 'utf8' });
+  if (r.error) return { ok: false, status: null, out: String(r.error.message) };
+  return { ok: r.status === 0, status: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() };
 }
