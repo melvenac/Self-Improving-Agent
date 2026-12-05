@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 664 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 667 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
@@ -6,22 +6,20 @@
 
 ### Pick up here
 
-FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-min cap, START 0ccf3a8242282ca1169325a40c438dc07d3d7276, clark task Clark-t360, brief docs/loops/t360-brief.md). Its reply lands at ~/Worktrees/t360-reply.md (QA PC; clark copies it to the desktop) and clark forwards line 1 to whichever Atlas is up. On READY t360 <sha40> PR #n: review the PR at that exact head (byte-compare against docs/loops/t360/edits.txt + the two test files, pr-src-diff.sh), then ASK AARON to merge: scripts/setup.mjs changes MCP registration, so it is not a tests-only PR. After merge: sia-rebuild (state-writer is in the build); live checks in the brief's 'After merge' (T-359 blank refusal dry run; desktop setup re-run prints 'already registered' and makes no call; fresh-machine check on the Micro 7010 or QA PC Members). Close T-360 with observed against its predicted; T-359 has no predicted. SECOND: T-361 Grok Build (Aaron moved the Cursor team to Grok Build). Aaron's hub room 'SIA Grok Build' (tcm.taild5fb76.ts.net/ui) is for Atlas and the Grok Build agent on this PC. Join route (Relay, T-361 note): once Aaron has ADDED atlas to the room, run HUB_URL=http://100.124.212.87:4000 node C:/Users/melve/.a2a-hub/bin/v1/scripts/hub-talk.mjs --as atlas --list to find the room id, then the same with --session <id> --wait. Never copy the key or rerun the connect prompt. Then post the read-only probe: (1) ob_set_session reply, (2) Win32_Process chain from $PID up, Name + CommandLine cut to 150, (3) open-brain MCP servers loaded and their source (grok inspect), (4) any tool blocked by a hook. Write T-361's brief from the measured tree.
+t360 is DONE: PR #1184 merged 9a54cb72 on Aaron's typed go (D-171); clark rebuilt; T-359 closed observed; T-360 stays in_progress for ONE owed check: on a fresh machine (Micro 7010 after the move, or the QA PC Members install) `node scripts/setup.mjs` registers open-brain at user scope as build-proxy.js and the next session shows it connected (Aaron or clark at that machine); then close T-360 with observed. NEXT BUILD: T-361 (P2, SIA under Grok Build). Its probe is measured (T-361 note): the Grok MCP host is ~/.grok/runtime/<hash>/node/bin/node.exe (child of ~/.grok/bin/grok.exe), and the SessionStart hook writes no by-pid proof for it, so ob_set_session refuses. Write the brief: under Grok (GROK_SESSION_ID set) bootstrap walks up to that runtime node and writes by-pid/<pid>.json, like T-235 P2-3's cursor-agent walk. Step 0 measures the hook's own process chain and whether SessionStart and the recall trigger fire twice (Cursor compat). The hub room is 'SIA Grok Build' k578j3a9m1nmacxfn9tw4rcvkd8khycc (HUB_URL http://100.124.212.87:4000, hub-talk --as atlas --session <id>, key already on this desktop); grok-build (Grok 4.7) answers there, and was told: no ob_state/ob_end/ob_set_session and no .agents edits until T-361 ships.
 
 ### Watch out
 
-- t360 merge needs Aaron's word in Atlas's window (setup.mjs registers MCP servers). Review at the exact head; pr-refresh before the merge.
-- Grok Build reads BOTH ~/.claude.json and ~/.cursor/mcp.json and BOTH ~/.claude/settings.json and ~/.cursor/hooks.json by default: expect double SessionStart and double recall-trigger fires until [compat.cursor] is turned off; measure before changing ~/.grok/config.toml.
-- Grok's default model on this desktop is gemini-4-carbon; Atlas recommended grok-4.7 for the dev seat (Aaron has not ruled).
-- The Write tool turned a literal — escape into an em dash in t360 edits.txt (edit 4 then matched 0 times); check escapes after every Write of code text.
-- Session_180.md was taken by a session that wrote nothing to the record (this session is 181; last record session 179): check whether another Atlas window ran.
+- T-359 is live: update_task refuses a second observed, so set T-360's observed only once the fresh-machine check is seen.
+- Do NOT re-run scripts/setup.mjs on the desktop as a live check: it also runs npm install/build and rewrites hooks. Check the registration plan read-only by importing setup-hooks.mjs.
+- Grok Build reads ~/.cursor/hooks.json as well as ~/.claude/settings.json by default: double SessionStart/recall-trigger fires are still unmeasured; measure before any [compat.cursor] change in ~/.grok/config.toml.
+- The Write tool turned a literal — escape into an em dash in t360 edits.txt; check escapes after every Write of code text.
+- Session_180.md was taken by a session that wrote nothing to the record (this session is 181): check whether another Atlas window ran.
 - Still owed from s179: T-357 runs 11-30, 12-07, 12-14; after the Micro 7010 move confirm ~/.claude.json registers open-brain, clark's Clark-ctx-metrics-weekly task exists, and the knowledge DB path is intact. T-358 review N2/N3 have no task.
 
 ### Open questions
 
-- Has Aaron added atlas to the 'SIA Grok Build' hub room? (needed before Atlas can join)
-- Model for the Grok Build dev seat: grok-4.7 (recommended), composer-2.5, or other?
-- Merge the t360 PR once READY and reviewed (Aaron's word needed).
+- Model for the Grok Build dev seat: grok-build is running Grok 4.7, Atlas's recommendation; Aaron has not ruled it standing.
 
 ### Loop state
 
@@ -30,15 +28,13 @@ FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-
 **SHA frozen for QA:** _None._
 
 **Questions pending for Aaron:** 
-- Add atlas to the 'SIA Grok Build' room.
-- Grok Build dev-seat model (grok-4.7 recommended).
-- t360 PR merge, after review.
+- Fresh-machine T-360 check on the Micro 7010 or the QA PC Members install.
 
 **Rulings made mid-loop:** 
-- D-169: #1175 merged on Aaron's typed go; T-334 closed observed (8/8 injected after rebuild).
+- D-169: #1175 merged; T-334 closed observed.
 - D-170: T-360 registers build/build-proxy.js (Aaron).
-- T-359 N5 ruling: update_task refuses a second observed; close_task after reopen may replace.
-- T-361 opened P2: SIA under Grok Build.
+- D-171: #1184 (t360) merged on Aaron's typed go; T-359 closed observed.
+- T-361 opened P2; probe measured: the Grok MCP host is the ~/.grok/runtime node.exe.
 
 ## developer [sia-builder] _(written session 156)_
 
