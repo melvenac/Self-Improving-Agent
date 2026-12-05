@@ -62,18 +62,13 @@ npm install
 npm run build
 ```
 
-Register it in your Claude Code MCP settings (`~/.claude/.mcp.json` or `~/.claude/settings.json`):
+Register it with Claude Code at user scope. The CLI writes `~/.claude.json`, which is where Claude Code reads user-scope servers; it never reads `~/.claude/.mcp.json`. `node scripts/setup.mjs` runs this for you:
 
-```json
-{
-  "mcpServers": {
-    "open-brain": {
-      "command": "node",
-      "args": ["<path-to-repo>/open-brain/build/server.js"]
-    }
-  }
-}
+```bash
+claude mcp add --scope user open-brain -- node "<path-to-repo>/open-brain/build/build-proxy.js"
 ```
+
+`build-proxy.js` runs `build/server.js` as its child and moves to a rebuilt build on the next call, so a rebuild needs no `/mcp` reconnect.
 
 **2. Register the hooks** in `~/.claude/settings.json`. `node scripts/setup.mjs` registers `SessionStart` and `SessionEnd` for you (from the checkout you run it in; it replaces a registration of the same script from another checkout). `PostToolUse` and `PostToolUseFailure`, the recall trigger, are not registered by `setup.mjs`; add them by hand:
 
