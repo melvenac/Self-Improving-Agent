@@ -1,43 +1,44 @@
-<!-- generated from .agents/state.json rev 662 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 663 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
-## planner [sia-planner] _(written session 179)_
+## planner [sia-planner] _(written session 181)_
 
 ### Pick up here
 
-Desktop is moving to the Micro 7010 (clark 12-03); /end before the move. FIRST: PR #1175 (T-334 arm off, D-167) - Aaron picked 'Yes, merge' (D-168) but his TYPED go in Atlas's window is still owed, and Atlas's merge call is refused by its permission settings. #1175 is BEHIND at e77deb2b (patch-id 2453055c = reviewed a9ed1889): run pr-refresh.sh 1175 e77deb2b2f9632fb47a9f6f2b42a94d2f5dbb8b3, then merge pinned; then clark's main-tree rebuild and the T-334 live check (no withheld: tokens in trigger_fires after the rebuild), close T-334 with observed. NEXT BUILD: T-360 (P1, setup.mjs registers open-brain in ~/.claude/.mcp.json; ruling in its note) needs a brief; batch T-359 (P3, N1+N5) into it if small. T-357: run 1 of 4 verified (week 11-16); runs 11-30, 12-07, 12-14 still to read - after the move, check the scheduled task survived on the new desktop.
+FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-min cap, START 0ccf3a8242282ca1169325a40c438dc07d3d7276, clark task Clark-t360, brief docs/loops/t360-brief.md). Its reply lands at ~/Worktrees/t360-reply.md (QA PC; clark copies it to the desktop) and clark forwards line 1 to whichever Atlas is up. On READY t360 <sha40> PR #n: review the PR at that exact head (byte-compare against docs/loops/t360/edits.txt + the two test files, pr-src-diff.sh), then ASK AARON to merge: scripts/setup.mjs changes MCP registration, so it is not a tests-only PR. After merge: sia-rebuild (state-writer is in the build); live checks in the brief's 'After merge' (T-359 blank refusal dry run; desktop setup re-run prints 'already registered' and makes no call; fresh-machine check on the Micro 7010 or QA PC Members). Close T-360 with observed against its predicted; T-359 has no predicted. SECOND: T-361 Grok Build (Aaron moved the Cursor team to Grok Build). Aaron made an A2A hub room for Atlas and the Grok Build agent on this PC; Atlas has NOT joined it: the connect script refused (409, atlas already registered; its key is ~/.a2a-hub/keys/100.124.212.87-4000/atlas.key, the script only looked under tcm.taild5fb76.ts.net-443; hub-key check: ok whoami atlas). Ask Aaron for the room id or the Grok agent's hub name, then hub-talk (~/.a2a-hub/bin/v1/scripts/hub-talk.mjs, HUB_URL http://100.124.212.87:4000, --as atlas --session <id> or --peer <name>) and post the read-only probe: (1) ob_set_session reply, (2) Win32_Process chain from $PID up, (3) open-brain MCP servers loaded and their source (grok inspect), (4) any tool blocked by a hook. Then write T-361's brief from the measured tree.
 
 ### Watch out
 
-- Use `predicted` on a task when its change claims an effect; such a task cannot close without `observed`. Seats swap to a new build on their next open-brain call (build-proxy, T-315), so no manual reconnect is needed after clark's REBUILT.
-- relay-check.mjs matches typed text only; popup (AskUserQuestion) answers need the grep of '"answers":{...}' in clark's transcripts (stored knowledge 944).
-- After the Micro 7010 move: confirm ~/.claude.json still registers open-brain (T-360 means setup.mjs would NOT restore it), clark's Clark-ctx-metrics-weekly scheduled task exists, and the knowledge DB path is intact before reading any T-334/T-357 data.
-- T-358 review notes N2 (no size cap) and N3 (three test gaps) are not fixed and have no task; N1 and N5 are T-359.
-- A build brief that adds a test file must stage it (git add -N) before its full-suite step, or s4-guards D1b goes red.
-- Live checks still owed: T-348 (needs a start that lists a read owed), T-339 (next Beam skills-audit). Herald and Beam first-greeting reports not yet read. Review tasks open: T-345 to T-347, T-349 to T-351, T-354, T-355.
-- open-brain/tests/trigger/no-network.test.ts:142 still says 'the arm is ON in the shipped policy'; stale after #1175, harmless.
-- T-046 is listed MAYBE SHIPPED but is a recurrence guard for an upstream defect (s168 note); do not close it on the commit mentions.
+- t360 merge needs Aaron's word in Atlas's window (setup.mjs registers MCP servers). Review at the exact head; pr-refresh before the merge.
+- Grok Build reads BOTH ~/.claude.json and ~/.cursor/mcp.json and BOTH ~/.claude/settings.json and ~/.cursor/hooks.json by default: expect double SessionStart and double recall-trigger fires until [compat.cursor] is turned off; measure before changing ~/.grok/config.toml.
+- Grok's default model on this desktop is gemini-4-carbon; Atlas recommended grok-4.7 for the dev seat (Aaron has not ruled).
+- The Write tool turned a literal — escape into an em dash in t360 edits.txt (edit 4 then matched 0 times); check escapes after every Write of code text.
+- Session_180.md was taken by a session that wrote nothing to the record (this session is 181; last record session 179): check whether another Atlas window ran.
+- Still owed from s179: T-357 runs 11-30, 12-07, 12-14; after the Micro 7010 move confirm ~/.claude.json registers open-brain, clark's Clark-ctx-metrics-weekly task exists, and the knowledge DB path is intact. T-358 review N2/N3 have no task.
 
 ### Open questions
 
-- Merge PR #1175 at its refreshed head? Aaron picked 'Yes, merge' in clark's window; his typed go in Atlas's window is owed.
+- Which hub room id (or Grok agent hub name) did Aaron create for Atlas and the Grok Build agent?
+- Model for the Grok Build dev seat: grok-4.7 (recommended), composer-2.5, or other?
+- Merge the t360 PR once READY and reviewed (Aaron's word needed).
 
 ### Loop state
 
-**Open PRs:** 
-- #1175 — QA: not_required — T-334 end withheld arm, D-167; config+tests only (D-135); CI green at e77deb2b, BEHIND; Aaron picked merge (D-168), typed go owed
+**Open PRs:** _None._
 
 **SHA frozen for QA:** _None._
 
 **Questions pending for Aaron:** 
-- Typed go for PR #1175 in Atlas's window.
+- Hub room id / Grok agent name for the Atlas-Grok room.
+- Grok Build dev-seat model (grok-4.7 recommended).
+- t360 PR merge, after review.
 
 **Rulings made mid-loop:** 
-- D-167: end the T-334 withheld arm.
-- T-359 opened (N1+N5).
-- T-360 opened P1: setup.mjs MCP registration.
-- D-168: T-356 parked; ops.mjs self-exclusion goes to clark (clark-ops skill).
+- D-169: #1175 merged on Aaron's typed go; T-334 closed observed (8/8 injected after rebuild).
+- D-170: T-360 registers build/build-proxy.js (Aaron).
+- T-359 N5 ruling: update_task refuses a second observed; close_task after reopen may replace.
+- T-361 opened P2: SIA under Grok Build.
 
 ## developer [sia-builder] _(written session 156)_
 
@@ -109,7 +110,7 @@ THIS IS THE QA SEAT'S HANDOFF for Loop 16, the G-039 recall trigger, ACCEPTED at
 - IS THE RANKING GAP (R26) WORSE THAN THE LIVE STORE SUGGESTS? Entry 299 ranks first on the real 599-entry store only because five entries there carry all three derived terms — a thin field. Against ten same-topic competitors it ranks 4th (developer, comparable length) or 3rd (mine). The key-weight table is in the close-out as evidence; the loop that owns ranking chooses.
 - IS G-042 ANYTHING BUT THIS MACHINE? Eight sightings, one machine, and now three clean full runs in a row in the QA tree at rising counts (1021, 1027, 1031). CI has never shown the worker-heartbeat signature — but CI has now shown two OTHER load-dependent faults in the same file, which is the first evidence that the QA tree is a fast machine rather than a representative one. UNWRITTEN AS A GAP because the id would have collided.
 
-_9 older handoff(s), superseded within their seat and checkout, are in state.json and not rendered here._
+_10 older handoff(s), superseded within their seat and checkout, are in state.json and not rendered here._
 
 ## Last session
 
