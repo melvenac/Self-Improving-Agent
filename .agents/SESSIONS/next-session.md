@@ -1,4 +1,4 @@
-<!-- generated from .agents/state.json rev 663 by open-brain v0.45.0 — do not edit; change state via ob_state -->
+<!-- generated from .agents/state.json rev 664 by open-brain v0.45.0 — do not edit; change state via ob_state -->
 
 # Next Session Handoff
 
@@ -6,7 +6,7 @@
 
 ### Pick up here
 
-FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-min cap, START 0ccf3a8242282ca1169325a40c438dc07d3d7276, clark task Clark-t360, brief docs/loops/t360-brief.md). Its reply lands at ~/Worktrees/t360-reply.md (QA PC; clark copies it to the desktop) and clark forwards line 1 to whichever Atlas is up. On READY t360 <sha40> PR #n: review the PR at that exact head (byte-compare against docs/loops/t360/edits.txt + the two test files, pr-src-diff.sh), then ASK AARON to merge: scripts/setup.mjs changes MCP registration, so it is not a tests-only PR. After merge: sia-rebuild (state-writer is in the build); live checks in the brief's 'After merge' (T-359 blank refusal dry run; desktop setup re-run prints 'already registered' and makes no call; fresh-machine check on the Micro 7010 or QA PC Members). Close T-360 with observed against its predicted; T-359 has no predicted. SECOND: T-361 Grok Build (Aaron moved the Cursor team to Grok Build). Aaron made an A2A hub room for Atlas and the Grok Build agent on this PC; Atlas has NOT joined it: the connect script refused (409, atlas already registered; its key is ~/.a2a-hub/keys/100.124.212.87-4000/atlas.key, the script only looked under tcm.taild5fb76.ts.net-443; hub-key check: ok whoami atlas). Ask Aaron for the room id or the Grok agent's hub name, then hub-talk (~/.a2a-hub/bin/v1/scripts/hub-talk.mjs, HUB_URL http://100.124.212.87:4000, --as atlas --session <id> or --peer <name>) and post the read-only probe: (1) ob_set_session reply, (2) Win32_Process chain from $PID up, (3) open-brain MCP servers loaded and their source (grok inspect), (4) any tool blocked by a hook. Then write T-361's brief from the measured tree.
+FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-min cap, START 0ccf3a8242282ca1169325a40c438dc07d3d7276, clark task Clark-t360, brief docs/loops/t360-brief.md). Its reply lands at ~/Worktrees/t360-reply.md (QA PC; clark copies it to the desktop) and clark forwards line 1 to whichever Atlas is up. On READY t360 <sha40> PR #n: review the PR at that exact head (byte-compare against docs/loops/t360/edits.txt + the two test files, pr-src-diff.sh), then ASK AARON to merge: scripts/setup.mjs changes MCP registration, so it is not a tests-only PR. After merge: sia-rebuild (state-writer is in the build); live checks in the brief's 'After merge' (T-359 blank refusal dry run; desktop setup re-run prints 'already registered' and makes no call; fresh-machine check on the Micro 7010 or QA PC Members). Close T-360 with observed against its predicted; T-359 has no predicted. SECOND: T-361 Grok Build (Aaron moved the Cursor team to Grok Build). Aaron's hub room 'SIA Grok Build' (tcm.taild5fb76.ts.net/ui) is for Atlas and the Grok Build agent on this PC. Join route (Relay, T-361 note): once Aaron has ADDED atlas to the room, run HUB_URL=http://100.124.212.87:4000 node C:/Users/melve/.a2a-hub/bin/v1/scripts/hub-talk.mjs --as atlas --list to find the room id, then the same with --session <id> --wait. Never copy the key or rerun the connect prompt. Then post the read-only probe: (1) ob_set_session reply, (2) Win32_Process chain from $PID up, Name + CommandLine cut to 150, (3) open-brain MCP servers loaded and their source (grok inspect), (4) any tool blocked by a hook. Write T-361's brief from the measured tree.
 
 ### Watch out
 
@@ -19,7 +19,7 @@ FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-
 
 ### Open questions
 
-- Which hub room id (or Grok agent hub name) did Aaron create for Atlas and the Grok Build agent?
+- Has Aaron added atlas to the 'SIA Grok Build' hub room? (needed before Atlas can join)
 - Model for the Grok Build dev seat: grok-4.7 (recommended), composer-2.5, or other?
 - Merge the t360 PR once READY and reviewed (Aaron's word needed).
 
@@ -30,7 +30,7 @@ FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-
 **SHA frozen for QA:** _None._
 
 **Questions pending for Aaron:** 
-- Hub room id / Grok agent name for the Atlas-Grok room.
+- Add atlas to the 'SIA Grok Build' room.
 - Grok Build dev-seat model (grok-4.7 recommended).
 - t360 PR merge, after review.
 
