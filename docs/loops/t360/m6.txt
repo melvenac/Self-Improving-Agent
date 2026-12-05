@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+const winArg = (a) => (/[\s&|<>^()]/.test(a) ? `"${a}"` : a);
+===
+const winArg = (a) => a;
+>>>

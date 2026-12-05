@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+  if (s[CLAUDE_MCP_STALE]) {
+===
+  if (false && s[CLAUDE_MCP_STALE]) {
+>>>

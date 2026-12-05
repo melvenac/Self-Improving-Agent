@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+  if (!fs.existsSync(claudeJsonPath)) return { ok: true, servers: {} };
+===
+  if (!fs.existsSync(claudeJsonPath)) return { ok: false, error: 'absent' };
+>>>

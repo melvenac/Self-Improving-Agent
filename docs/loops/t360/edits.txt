@@ -1,0 +1,237 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+import { createHash } from 'node:crypto';
+===
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+>>>
+@@@ scripts/setup-hooks.mjs
+<<<
+  return { copied, missingTemplate: false, movedAside };
+}
+===
+  return { copied, missingTemplate: false, movedAside };
+}
+
+/** T-360: Claude Code's user-scope server name for open-brain, and the retired name setup removes. */
+export const CLAUDE_MCP_NAME = 'open-brain';
+export const CLAUDE_MCP_STALE = 'open-brain-knowledge';
+
+/**
+ * T-360: the user-scope MCP servers Claude Code has registered, read from `~/.claude.json` (`mcpServers`, the file
+ * /sync's mcp-command-paths check reads). READ ONLY: a running Claude Code rewrites that file, so setup never writes
+ * it, and registers through the `claude` CLI instead (`claudeMcpPlan`, `runClaude`). An absent file is no servers.
+ * @returns {{ ok: true, servers: object } | { ok: false, error: string }}
+ */
+export function readUserMcpServers(claudeJsonPath) {
+  if (!fs.existsSync(claudeJsonPath)) return { ok: true, servers: {} };
+  try {
+    const cfg = JSON.parse(fs.readFileSync(claudeJsonPath, 'utf8'));
+    const inner = cfg && typeof cfg === 'object' ? cfg.mcpServers : undefined;
+    return { ok: true, servers: inner && typeof inner === 'object' ? inner : {} };
+  } catch (err) {
+    return { ok: false, error: `${claudeJsonPath} is not valid JSON (${String(err.message).split('\n')[0]})` };
+  }
+}
+
+/** T-360: a `command` that runs Node: bare `node`, or an absolute path ending in node / node.exe (kept, not rewritten). */
+const isNodeCommand = (c) => /(^|[\\/])node(\.exe)?$/i.test(String(c ?? ''));
+
+/**
+ * T-360: the `claude` CLI calls that leave open-brain registered at user scope as `node <proxyPath>`
+ * (build/build-proxy.js, T-315 S2: a rebuild reaches a running session with no /mcp reconnect). Pure.
+ * - the retired open-brain-knowledge entry, when present, is removed first;
+ * - open-brain absent: add;
+ * - open-brain present, a Node command and exactly one arg equal to proxyPath (slashes and case ignored): no call;
+ * - open-brain present with anything else (the old build/server.js, another checkout, another command): remove, add.
+ * @returns {{ calls: string[][], notes: string[] }}
+ */
+export function claudeMcpPlan(servers, proxyPath) {
+  const s = servers ?? {};
+  const calls = [];
+  const notes = [];
+  if (s[CLAUDE_MCP_STALE]) {
+    calls.push(['mcp', 'remove', CLAUDE_MCP_STALE, '--scope', 'user']);
+    notes.push(`Removed stale ${CLAUDE_MCP_STALE} MCP entry (user scope)`);
+  }
+  const add = ['mcp', 'add', '--scope', 'user', CLAUDE_MCP_NAME, '--', 'node', proxyPath];
+  const existing = s[CLAUDE_MCP_NAME];
+  if (!existing) {
+    calls.push(add);
+    notes.push(`open-brain registered at user scope (node ${fwd(proxyPath)})`);
+    return { calls, notes };
+  }
+  const args = Array.isArray(existing.args) ? existing.args : [];
+  if (isNodeCommand(existing.command) && args.length === 1 && norm(args[0]) === norm(proxyPath)) {
+    notes.push('open-brain already registered at user scope');
+    return { calls, notes };
+  }
+  calls.push(['mcp', 'remove', CLAUDE_MCP_NAME, '--scope', 'user'], add);
+  notes.push(`open-brain re-registered at user scope: ${[existing.command, ...args].map(fwd).join(' ')} -> node ${fwd(proxyPath)}`);
+  return { calls, notes };
+}
+
+/** T-360: one argument quoted for cmd.exe when it holds a space or a cmd metacharacter. */
+const winArg = (a) => (/[\s&|<>^()]/.test(a) ? `"${a}"` : a);
+
+/** T-360: a `claude` call as a person would type it, for the messages that ask them to run it by hand. */
+export const claudeCommandLine = (argv) => ['claude', ...argv].map(winArg).join(' ');
+
+/**
+ * T-360: run `claude <argv>`. On Windows `claude` is an npm `.cmd` shim, which Node spawns only through a shell
+ * (EINVAL since Node 20.12), so the line is quoted for cmd.exe there; elsewhere it runs with no shell. `env` lets a
+ * test put a stub `claude` first on PATH.
+ * @returns {{ ok: boolean, status: number | null, out: string }}
+ */
+export function runClaude(argv, env = process.env) {
+  const r = process.platform === 'win32'
+    ? spawnSync(claudeCommandLine(argv), { shell: true, env, encoding: 'utf8' })
+    : spawnSync('claude', argv, { env, encoding: 'utf8' });
+  if (r.error) return { ok: false, status: null, out: String(r.error.message) };
+  return { ok: r.status === 0, status: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() };
+}
+>>>
+@@@ scripts/setup.mjs
+<<<
+import { withSessionHooks, withCursorMcp, withCursorSessionHook, withCursorRecallHook, repoRootFrom, copyCursorSlashCommands, commitHooksPlan, COMMIT_HOOKS_PATH } from './setup-hooks.mjs';
+===
+import { withSessionHooks, withCursorMcp, withCursorSessionHook, withCursorRecallHook, repoRootFrom, copyCursorSlashCommands, commitHooksPlan, COMMIT_HOOKS_PATH, readUserMcpServers, claudeMcpPlan, claudeCommandLine, runClaude } from './setup-hooks.mjs';
+>>>
+@@@ scripts/setup.mjs
+<<<
+function registerMcpServer() {
+  const mcpJsonPath = path.join(CLAUDE_DIR, '.mcp.json');
+  let config = {};
+
+  if (fs.existsSync(mcpJsonPath)) {
+    config = JSON.parse(fs.readFileSync(mcpJsonPath, 'utf-8'));
+  }
+
+  if (!config.mcpServers) config.mcpServers = {};
+
+  const serverPath = path.join(OPEN_BRAIN_DIR, 'build', 'server.js');
+
+  // Remove stale knowledge-mcp entry if present
+  if (config.mcpServers['open-brain-knowledge']) {
+    delete config.mcpServers['open-brain-knowledge'];
+    log(OK, 'Removed stale open-brain-knowledge MCP entry');
+  }
+
+  if (config.mcpServers['open-brain']) {
+    // Check if path is current
+    const existing = config.mcpServers['open-brain'];
+    if (existing.args?.[0] === serverPath) {
+      log(SKIP, 'MCP server already registered in .mcp.json \u2014 skipped');
+      return;
+    }
+  }
+
+  config.mcpServers['open-brain'] = {
+    command: 'node',
+    args: [serverPath]
+  };
+
+  fs.writeFileSync(mcpJsonPath, JSON.stringify(config, null, 2) + '\n');
+  log(OK, 'MCP server registered in .mcp.json');
+}
+===
+function registerMcpServer() {
+  // T-360: Claude Code reads user-scope MCP servers from ~/.claude.json. It never reads ~/.claude/.mcp.json, the file
+  // setup used to write, so on a fresh install open-brain never connected. Read ~/.claude.json; register with the CLI.
+  const proxyPath = path.join(OPEN_BRAIN_DIR, 'build', 'build-proxy.js');
+  const byHand = (calls) => calls.map(claudeCommandLine).join(' && ');
+  const r = readUserMcpServers(path.join(HOME, '.claude.json'));
+  if (!r.ok) {
+    log(FAIL, `open-brain MCP not registered: ${r.error}. Fix that file, then run: ${byHand(claudeMcpPlan({}, proxyPath).calls)}`);
+    hadFailure = true;
+    return;
+  }
+
+  // Remove stale knowledge-mcp entry if present
+  const plan = claudeMcpPlan(r.servers, proxyPath);
+  if (plan.calls.length === 0) {
+    log(SKIP, `${plan.notes.join('; ')} \u2014 skipped`);
+    return;
+  }
+  if (!runClaude(['--version']).ok) {
+    log(FAIL, `claude CLI not found on PATH, so open-brain is NOT registered. Run: ${byHand(plan.calls)}`);
+    hadFailure = true;
+    return;
+  }
+  for (const call of plan.calls) {
+    const res = runClaude(call);
+    if (!res.ok) {
+      log(FAIL, `${claudeCommandLine(call)} failed (exit ${res.status}): ${res.out.split('\n')[0]}. Run the rest by hand: ${byHand(plan.calls.slice(plan.calls.indexOf(call)))}`);
+      hadFailure = true;
+      return;
+    }
+  }
+  for (const n of plan.notes) log(OK, n);
+}
+>>>
+@@@ README.md
+<<<
+Register it in your Claude Code MCP settings (`~/.claude/.mcp.json` or `~/.claude/settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "open-brain": {
+      "command": "node",
+      "args": ["<path-to-repo>/open-brain/build/server.js"]
+    }
+  }
+}
+```
+===
+Register it with Claude Code at user scope. The CLI writes `~/.claude.json`, which is where Claude Code reads user-scope servers; it never reads `~/.claude/.mcp.json`. `node scripts/setup.mjs` runs this for you:
+
+```bash
+claude mcp add --scope user open-brain -- node "<path-to-repo>/open-brain/build/build-proxy.js"
+```
+
+`build-proxy.js` runs `build/server.js` as its child and moves to a rebuilt build on the next call, so a rebuild needs no `/mcp` reconnect.
+>>>
+@@@ open-brain/src/shared/state-writer.ts
+<<<
+/**
+ * T-358: a task's predicted and observed effect, on update_task (`closing` false) and close_task (`closing` true).
+===
+/** T-359 (T-358 review N1): the refusal for a predicted or observed that is empty once trimmed. */
+const blankEffect = (id: string, field: "predicted" | "observed"): string => `${id} ${field} is blank; write the effect in words`;
+
+/**
+ * T-358: a task's predicted and observed effect, on update_task (`closing` false) and close_task (`closing` true).
+>>>
+@@@ open-brain/src/shared/state-writer.ts
+<<<
+function editEffect(t: Task, op: { predicted?: string; observed?: string }, ctx: OpContext, closing: boolean): string | null {
+  if (op.predicted !== undefined && t.observed !== undefined) {
+    return `${t.id} already has an observed effect; a prediction cannot change after the result is recorded`;
+  }
+===
+function editEffect(t: Task, op: { predicted?: string; observed?: string }, ctx: OpContext, closing: boolean): string | null {
+  // T-359 N1: `min(1)` lets "  " through, and a blank observed would meet the close rule.
+  if (op.predicted !== undefined && op.predicted.trim() === "") return blankEffect(t.id, "predicted");
+  if (op.observed !== undefined && op.observed.trim() === "") return blankEffect(t.id, "observed");
+  if (op.predicted !== undefined && t.observed !== undefined) {
+    return `${t.id} already has an observed effect; a prediction cannot change after the result is recorded`;
+  }
+  // T-359 N5: update_task cannot overwrite a recorded result. close_task still may, after reopen_task (T-358 E17).
+  if (!closing && op.observed !== undefined && t.observed !== undefined) {
+    return `${t.id} already has an observed effect; update_task cannot replace it (reopen_task, then close_task with the new observed)`;
+  }
+>>>
+@@@ open-brain/src/shared/state-writer.ts
+<<<
+      if (op.supersedes && !s.tasks.some((t) => t.id === op.supersedes)) return { ok: false, error: `supersedes unknown task ${op.supersedes}` };
+===
+      if (op.supersedes && !s.tasks.some((t) => t.id === op.supersedes)) return { ok: false, error: `supersedes unknown task ${op.supersedes}` };
+      if (op.predicted !== undefined && op.predicted.trim() === "") return { ok: false, error: blankEffect(id, "predicted") };
+>>>
+@@@ open-brain/src/server.ts
+<<<
+and predicted cannot change once observed is set; each is printed with its size.
+===
+and predicted cannot change once observed is set; a blank (whitespace-only) predicted or observed is refused, and update_task cannot replace an observed already set (T-359); each is printed with its size.
+>>>

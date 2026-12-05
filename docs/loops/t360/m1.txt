@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+args.length === 1 && norm(args[0]) === norm(proxyPath)
+===
+args.length === 1 && args[0] === proxyPath
+>>>

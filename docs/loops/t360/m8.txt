@@ -1,0 +1,6 @@
+@@@ scripts/setup.mjs
+<<<
+  const proxyPath = path.join(OPEN_BRAIN_DIR, 'build', 'build-proxy.js');
+===
+  const proxyPath = path.join(OPEN_BRAIN_DIR, 'build', 'server.js');
+>>>
