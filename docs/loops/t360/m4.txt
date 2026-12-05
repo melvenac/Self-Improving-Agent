@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+/(^|[\\/])node(\.exe)?$/i.test(
+===
+/^node$/.test(
+>>>

@@ -1,0 +1,6 @@
+@@@ scripts/setup-hooks.mjs
+<<<
+  calls.push(['mcp', 'remove', CLAUDE_MCP_NAME, '--scope', 'user'], add);
+===
+  calls.push(add);
+>>>
