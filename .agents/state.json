@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 662,
+  "revision": 663,
   "project": {
     "name": "self-improving-agent"
   },
@@ -3301,6 +3301,21 @@
       ],
       "closed_rev": null,
       "predicted": "On a machine whose ~/.claude.json has no open-brain entry, `node scripts/setup.mjs` registers it at user scope as node <repo>/open-brain/build/build-proxy.js (claude mcp get open-brain: Scope User config, Args .../build-proxy.js) and the next Claude Code session shows open-brain connected; on the desktop, where the entry already points at build-proxy.js, a re-run prints 'already registered' and makes no claude call; setup no longer writes ~/.claude/.mcp.json."
+    },
+    {
+      "id": "T-361",
+      "title": "SIA under Grok Build: session proof for the grok host, no double hooks from Cursor compat, context-mode re-test",
+      "priority": "P2",
+      "status": "open",
+      "opened_session": 181,
+      "closed_session": null,
+      "supersedes": null,
+      "note": "s181 12-05: Aaron, 'the cursor team has now moved to grok build, what do we need to do to get sia working'. Atlas read Grok Build 2.0.13's own docs (~/.grok/docs/user-guide 05,07,10) on the desktop: by default Grok READS ~/.claude.json mcpServers (so open-brain on build-proxy), ~/.claude/settings.json hooks, ~/.claude skills/commands and CLAUDE*.md ([compat.claude], all true), AND ~/.cursor/mcp.json + ~/.cursor/hooks.json ([compat.cursor], all true; priority config.toml > Claude > Cursor > .mcp.json, same name: Claude wins). Hook stdin carries Claude's snake_case aliases (session_id, tool_name, tool_input, tool_response, transcript_path); a Bash matcher also matches run_terminal_command; runner env has GROK_SESSION_ID, GROK_WORKSPACE_ROOT, CLAUDE_PROJECT_DIR, but NO host pid. GAPS: (1) open-brain/src/shared/process-session.ts proves a session only for a claude process (CLAUDE_PID) or cursor-agent (isCursorAgentHostCommandLine walk-up), so under Grok ob_set_session has no proof and attributed writes (ob_state, ob_end) refuse: needs a Grok host path like T-235 P2-3, step 0 = measure Grok's process tree. (2) Cursor compat likely fires SessionStart bootstrap and the recall trigger TWICE (settings.json + ~/.cursor/hooks.json); probable fix [compat.cursor] hooks=false, mcps=false in ~/.grok/config.toml, only after observing it. (3) context-mode PreToolUse hooks reach Grok too: re-test (T-046 class). Model: Atlas recommends grok-4.7 for the dev seat (native, A2/T-177 history, keeps builder != Claude judge); composer-2.5 fallback; the machine default is gemini-4-carbon (logged in via cursor.com). A read-only probe (ob_set_session reply, process chain, MCP sources, blocked tools) is in the s181 handoff; Aaron made a hub room for Atlas and the Grok Build agent (id not yet known to Atlas).",
+      "note_by": [
+        "51183db4-ea5a-495a-b089-acf0fd9992e7"
+      ],
+      "closed_rev": null,
+      "predicted": "After the session-proof fix and the compat config, a Grok Build session in an SIA checkout gets 'Session registered ... via process proof' from ob_set_session, ob_state writes succeed, and each SessionStart and recall-trigger hook fires once per event."
     }
   ],
   "verified": [
@@ -7280,6 +7295,43 @@
       "checkout": "sia-planner",
       "first_rev": 658,
       "written_rev": 660
+    },
+    {
+      "seat": "planner",
+      "pick_up": "FIRST: t360 BUILD is LIVE on the QA PC (clark launched 04:42:32 CT, CC Opus, 90-min cap, START 0ccf3a8242282ca1169325a40c438dc07d3d7276, clark task Clark-t360, brief docs/loops/t360-brief.md). Its reply lands at ~/Worktrees/t360-reply.md (QA PC; clark copies it to the desktop) and clark forwards line 1 to whichever Atlas is up. On READY t360 <sha40> PR #n: review the PR at that exact head (byte-compare against docs/loops/t360/edits.txt + the two test files, pr-src-diff.sh), then ASK AARON to merge: scripts/setup.mjs changes MCP registration, so it is not a tests-only PR. After merge: sia-rebuild (state-writer is in the build); live checks in the brief's 'After merge' (T-359 blank refusal dry run; desktop setup re-run prints 'already registered' and makes no call; fresh-machine check on the Micro 7010 or QA PC Members). Close T-360 with observed against its predicted; T-359 has no predicted. SECOND: T-361 Grok Build (Aaron moved the Cursor team to Grok Build). Aaron made an A2A hub room for Atlas and the Grok Build agent on this PC; Atlas has NOT joined it: the connect script refused (409, atlas already registered; its key is ~/.a2a-hub/keys/100.124.212.87-4000/atlas.key, the script only looked under tcm.taild5fb76.ts.net-443; hub-key check: ok whoami atlas). Ask Aaron for the room id or the Grok agent's hub name, then hub-talk (~/.a2a-hub/bin/v1/scripts/hub-talk.mjs, HUB_URL http://100.124.212.87:4000, --as atlas --session <id> or --peer <name>) and post the read-only probe: (1) ob_set_session reply, (2) Win32_Process chain from $PID up, (3) open-brain MCP servers loaded and their source (grok inspect), (4) any tool blocked by a hook. Then write T-361's brief from the measured tree.",
+      "watch_out": [
+        "t360 merge needs Aaron's word in Atlas's window (setup.mjs registers MCP servers). Review at the exact head; pr-refresh before the merge.",
+        "Grok Build reads BOTH ~/.claude.json and ~/.cursor/mcp.json and BOTH ~/.claude/settings.json and ~/.cursor/hooks.json by default: expect double SessionStart and double recall-trigger fires until [compat.cursor] is turned off; measure before changing ~/.grok/config.toml.",
+        "Grok's default model on this desktop is gemini-4-carbon; Atlas recommended grok-4.7 for the dev seat (Aaron has not ruled).",
+        "The Write tool turned a literal — escape into an em dash in t360 edits.txt (edit 4 then matched 0 times); check escapes after every Write of code text.",
+        "Session_180.md was taken by a session that wrote nothing to the record (this session is 181; last record session 179): check whether another Atlas window ran.",
+        "Still owed from s179: T-357 runs 11-30, 12-07, 12-14; after the Micro 7010 move confirm ~/.claude.json registers open-brain, clark's Clark-ctx-metrics-weekly task exists, and the knowledge DB path is intact. T-358 review N2/N3 have no task."
+      ],
+      "open_questions": [
+        "Which hub room id (or Grok agent hub name) did Aaron create for Atlas and the Grok Build agent?",
+        "Model for the Grok Build dev seat: grok-4.7 (recommended), composer-2.5, or other?",
+        "Merge the t360 PR once READY and reviewed (Aaron's word needed)."
+      ],
+      "session": 181,
+      "loop_state": {
+        "open_prs": [],
+        "frozen_sha": null,
+        "questions_for_aaron": [
+          "Hub room id / Grok agent name for the Atlas-Grok room.",
+          "Grok Build dev-seat model (grok-4.7 recommended).",
+          "t360 PR merge, after review."
+        ],
+        "rulings": [
+          "D-169: #1175 merged on Aaron's typed go; T-334 closed observed (8/8 injected after rebuild).",
+          "D-170: T-360 registers build/build-proxy.js (Aaron).",
+          "T-359 N5 ruling: update_task refuses a second observed; close_task after reopen may replace.",
+          "T-361 opened P2: SIA under Grok Build."
+        ]
+      },
+      "session_uuid": "51183db4-ea5a-495a-b089-acf0fd9992e7",
+      "checkout": "sia-planner",
+      "first_rev": 661,
+      "written_rev": 663
     }
   ],
   "sessions": [
@@ -7399,7 +7451,7 @@
       "seat": "planner",
       "checkout": "sia-planner",
       "first_rev": 661,
-      "last_work_rev": 662
+      "last_work_rev": 663
     }
   ]
 }
