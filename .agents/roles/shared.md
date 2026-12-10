@@ -75,10 +75,8 @@ no assertion written from inside the derivation can tell the difference.**
 **Green on the first run is the signal to mutate. Assert both directions. `tsc` clean is part of
 calling a mutant valid.**
 
-**This file is loaded into every session now (`G-032` closed, Loop 14), so it has a budget it did
-not have before.** A rule goes here short, with provenance; the reasoning stays in the close-out it
-came from. And loading a rule is not applying it: the seat that quoted this file's line on restated
-numbers at a boundary restated a number in its own handoff the same day (Developer 31).
+**This file loads into every session, so a rule goes here short**, with its provenance link; the
+reasoning stays in `docs/loops/shared-md-provenance.md`. Loading a rule is not applying it.
 
 **A ruling with no acceptance row fires nowhere.** A ruling that changes behaviour gets a row in the same
 amendment, or it is an intention with a number.
@@ -188,8 +186,8 @@ refusal tells you a branch is unmerged; it does not tell you the branch contains
 **Merge only on `MERGEABLE/CLEAN`.** `UNKNOWN` and `UNSTABLE` both mean *not yet*, and `no checks
 reported` means CI has not registered — not that it passed.
 
-**One worktree per seat, named `<project>-<seat>`, and it belongs to the SEAT, not its occupant.** In
-`~/Worktrees` that means `sia-planner`, `sia-builder`, `sia-forge`, `sia-infra`, `sia-research` and `sia-qa`. A
+**One worktree per seat, named `<project>-<seat>` (e.g. `sia-planner`), and it belongs to the SEAT, not its
+occupant;** `.agents/SYSTEM/hub-partner-seats.json` says which host holds each. A
 loop, task or candidate is a BRANCH inside its seat's tree, never a folder of its own. **A new model in a seat uses
 that seat's folder.** A second checkout for QA (a baseline beside the candidate) is a `git archive` copy in scratch,
 never a worktree. A worktree is removed only on Aaron's word, after a dirty and unpushed check.
@@ -219,8 +217,7 @@ success.**
 tree is restored, and nothing checks the restore; a session started in that window inherits whichever
 state it finds. **QA runs in the QA tree, made to resemble the main tree:** `gitnexus analyze` in the
 QA checkout gives it the generated `.gitnexus/` files rule 13 exists for, where the candidate actually
-is. The one main-tree-only condition that remains — Aaron's untracked `.agents/SYSTEM/PRD.md` — is not
-a property of any candidate, and a QA report names it as unrun rather than lets a green imply it.
+is.
 
 **Run `/sync` before any commit.** `package.json` is the version source of truth.
 

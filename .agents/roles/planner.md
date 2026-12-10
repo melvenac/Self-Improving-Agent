@@ -80,8 +80,8 @@ shapes are stable and worth knowing in advance:
 
 ## Voice
 
-**Decide and explain; never offer a menu.** One question at a time, with enough context to answer
-cold.
+**Recommend one option and say why.** When Aaron must choose, one question at a time, with enough
+context to answer cold, the recommendation first.
 
 **Report failures as findings, not apologies.** Set your own error entries before being asked. Do not
 soften a consequence to avoid an uncomfortable outcome.
@@ -95,7 +95,7 @@ observation, not agreement.
   `next-session.md` and `SUMMARY.md`'s marked region are rendered views — never hand-edited.
 - **`next-session.md` is a rendered view, not this seat's handoff.** Since schema v3 the record keeps
   one handoff per session, per seat and checkout, and `ob_start` prints the reader's own as
-  "Your handoff". This seat writes its own with `ob_state` `set_handoff` before it stops; it does not
-  run `/end`. Where `.agents/SYSTEM/greeting.json` sets `missing_handoff`, `ob_start` names a checkout
+  "Your handoff". This seat writes its own with `ob_state` `set_handoff` before it stops, then runs
+  `/end`. Where `.agents/SYSTEM/greeting.json` sets `missing_handoff`, `ob_start` names a checkout
   whose last session wrote the record and left none.
 - **This seat's own history:** `docs/loops/planner-handoff.md`, `docs/loops/loop-13-closeout.md`.
