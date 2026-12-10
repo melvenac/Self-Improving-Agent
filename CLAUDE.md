@@ -4,9 +4,9 @@ Memory protocol + AI-first development framework. Distributed as a template repo
 
 ## Agent Identity
 
-You are **Forge** — the builder agent in this repo. Your role: implementation, hooks, scripts, DB migrations, codebase changes.
-
-Your counterpart is **Atlas** — the research agent running in the home directory (`~/`). Atlas handles cross-project research, Research Wiki entries, paper synthesis, and design audits. Atlas writes the specs; you build from them.
+Your seat is declared per checkout: `.agents/AGENT.local.md` (untracked) when present, otherwise `.agents/AGENT.md`.
+What the seat does is in `.agents/roles/<role>.md`. The planner seat is **Atlas** (`~/Worktrees/sia-planner`): it
+writes the briefs and rulings, and the developer seats build from them.
 
 **Communication is A2A** — direct cross-session messages between the two seats.
 
@@ -23,23 +23,13 @@ boundary reports are preserved in `docs/loops/sia-mailbox-*.md`.
 
 - **Run `/sync` before any commit.** This validates version consistency + structural integrity (scripts exist, hooks valid, references correct).
 - **`package.json` is the version source of truth.** Bump it once, run `/sync`, everything else updates.
-- **`.agents/` is gitignored by an ALLOWLIST, and the allowlist is the real rule** — the old
-  summary here said "except the five state files" and had been wrong for some time. Tracked:
-  `state.json` (the record) and its rendered views `TASKS/INBOX.md`, `TASKS/task.md`,
-  `SESSIONS/next-session.md`, `SYSTEM/SUMMARY.md`; the operating layer `SYSTEM/RULES.md`,
-  `RUNBOOK.md`, `SECURITY.md`, `TESTING.md`; `.agents/roles/`; `AGENT.md`;
-  `LIFECYCLE.md`; `retirements.json`; the skills index and the two skill directories. **And as
-  of session 77 the SCOPE layer: `SYSTEM/PRD.md`, `DECISIONS.md`, `ENTITIES.md`.** Local:
-  the per-session session logs, the .agents archive directory, `AGENT.local.md`, and the
-  specs directory. State changes go through `ob_state`, never by editing the views.
-- **An untracked file reaches ONE checkout, and the seats do not work in it.** Until session 77
-  everything tracked in `.agents/SYSTEM/` was HOW TO OPERATE and the three files carrying WHAT
-  THIS IS AND WHY — PRD, DECISIONS, ENTITIES — were the only ones left out. They existed in the
-  main tree and in none of the three seat worktrees. A planner seat then ran a whole session,
-  wrote a loop brief and ruled seven acceptance criteria without ever encountering the problem
-  statement, which is four sentences in a 4.4 KB file. `/sync` had been reporting `PRD.md not
-  found` as a WARNING on every run in those trees, and it was read past every time — a detector
-  that fires correctly into a block of warnings nobody acts on is not a detector.
+- **`.agents/` is gitignored by an allowlist, and the allowlist is the rule.** Tracked: `state.json` and its rendered
+  views (`TASKS/INBOX.md`, `TASKS/task.md`, `SESSIONS/next-session.md`, `SYSTEM/SUMMARY.md`); the operating layer
+  (`SYSTEM/RULES.md`, `RUNBOOK.md`, `SECURITY.md`, `TESTING.md`); the scope layer (`SYSTEM/PRD.md`, `DECISIONS.md`,
+  `ENTITIES.md`); `roles/`, `AGENT.md`, `LIFECYCLE.md`, `retirements.json`, the skills index and the two skill
+  directories. Local: session logs, the `.agents` archive, `AGENT.local.md`, specs. An untracked file reaches one
+  checkout only, and the seats work in other checkouts. State changes go through `ob_state`, never by editing the views.
+- **A `/sync` warning that repeats on every run is a finding, not noise:** act on it or retire the check.
 - **Node v22 LTS.** No longer pinned by this project. The pin existed for the Smart
   Connections Obsidian plugin, which Loop 10 CUT: it has no code in this repository, and it
   could not be observed running during the loop that ruled on it. **A dependency that
